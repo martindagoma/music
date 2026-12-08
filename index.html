@@ -7,28 +7,29 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.68)),url(cover.jpg.jpg) center/cover no-repeat}
 .screen{display:none;min-height:100vh;padding:28px 18px;max-width:480px;margin:0 auto}
 .screen.on{display:block}
 #splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #splash h1{font-size:30px;font-weight:500;margin-bottom:32px}
 #enter{background:#e5383b;color:#fff;border:0;border-radius:8px;padding:14px 28px;font-size:16px;cursor:pointer}
 .top{text-align:center}
-.a{font-size:12px;color:#bdbdbd}
-.b{font-size:12px;color:#8a8a8a;margin:2px 0 8px}
-.c{font-size:24px;font-weight:500;color:#e5383b;line-height:1.2}
-.now{font-size:12px;color:#8a8a8a;text-align:center;margin:22px 0 10px}
-.cover{display:block;width:200px;height:200px;object-fit:cover;border-radius:8px;margin:0 auto 14px;background:#161616}
+.a{font-size:12px;color:#d0d0d0}
+.b{font-size:12px;color:#a8a8a8;margin:2px 0 8px}
+.c{font-size:24px;font-weight:500;color:#ff4d50;line-height:1.2}
+.now{font-size:12px;color:#a8a8a8;text-align:center;margin:26px 0 10px}
 .rt{font-size:18px;font-weight:500;text-align:center}
-.ar{font-size:13px;color:#bdbdbd;text-align:center;margin-top:2px}
-.an{font-size:13px;color:#e5383b;text-align:center;margin-bottom:16px}
-#list{border-top:1px solid rgba(229,56,59,.5)}
-.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.row.on .t{color:#e5383b}
-.n{width:18px;font-size:13px;color:#8a8a8a}
+.ar{font-size:13px;color:#d0d0d0;text-align:center;margin-top:2px}
+.an{font-size:13px;color:#ff4d50;text-align:center;margin-bottom:18px}
+#list{background:rgba(0,0,0,.5);border:1px solid rgba(229,56,59,.5);border-radius:10px;padding:0 14px}
+.row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row:last-child{border-bottom:0}
+.row.on .t{color:#ff4d50}
+.n{width:18px;font-size:13px;color:#a8a8a8}
 .t{flex:1;font-size:15px}
-.p{background:transparent;color:#e5383b;border:1px solid #e5383b;border-radius:6px;padding:6px 10px;min-width:64px;font-size:13px;cursor:pointer}
-.d{color:#bdbdbd;font-size:13px}
-.foot{font-size:12px;color:#8a8a8a;text-align:center;margin-top:18px}
+.p{background:transparent;color:#ff4d50;border:1px solid #ff4d50;border-radius:6px;padding:6px 10px;min-width:64px;font-size:13px;cursor:pointer}
+.d{color:#d0d0d0;font-size:13px}
+.foot{font-size:12px;color:#a8a8a8;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
@@ -45,7 +46,6 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 <p class="c">THE MARCO PLARTFORM</p>
 </div>
 <p class="now">Now available</p>
-<img class="cover" src="cover.jpg.jpg" alt="Sorry For The Weight (Deluxe) cover" onerror="this.style.visibility='hidden'">
 <p class="rt">Sorry For The Weight (Deluxe)</p>
 <p class="ar">Matinda</p>
 <p class="an">2 year anniversary edition</p>
@@ -55,11 +55,11 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 
 <script>
 var tracks=[
-["SFTW Freestyle","sftw_freestyle.mp3"],
-["Family Ties","family_ties.mp3"],
-["Mama's Stove","mamas_stove.mp3"],
-["Martinda 2","martinda_2.mp3"],
-["Martinda 3","martinda_3.mp3"]
+["SFTW freestyle","SFTW_freestyle.mp3"],
+["Family Ties","Family_ties.mp3"],
+["Mama's Stove","Mamas_stove.mp3"],
+["Martinda 2","Martinda_2.mp3"],
+["Martinda 3","Martinda_3.mp3"]
 ];
 var audio=new Audio(),cur=-1,list=document.getElementById("list");
 
