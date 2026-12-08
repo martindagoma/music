@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Marco Plartform</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.screen{display:none;min-height:100vh;padding:28px 18px;max-width:480px;margin:0 auto}
+.screen.on{display:block}
+#splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#splash h1{font-size:30px;font-weight:500;margin-bottom:32px}
+#enter{background:#e5383b;color:#fff;border:0;border-radius:8px;padding:14px 28px;font-size:16px;cursor:pointer}
+.top{text-align:center}
+.a{font-size:12px;color:#bdbdbd}
+.b{font-size:12px;color:#8a8a8a;margin:2px 0 8px}
+.c{font-size:24px;font-weight:500;color:#e5383b;line-height:1.2}
+.now{font-size:12px;color:#8a8a8a;text-align:center;margin:22px 0 10px}
+.cover{display:block;width:200px;height:200px;object-fit:cover;border-radius:8px;margin:0 auto 14px;background:#161616}
+.rt{font-size:18px;font-weight:500;text-align:center}
+.ar{font-size:13px;color:#bdbdbd;text-align:center;margin-top:2px}
+.an{font-size:13px;color:#e5383b;text-align:center;margin-bottom:16px}
+#list{border-top:1px solid rgba(229,56,59,.5)}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row.on .t{color:#e5383b}
+.n{width:18px;font-size:13px;color:#8a8a8a}
+.t{flex:1;font-size:15px}
+.p{background:transparent;color:#e5383b;border:1px solid #e5383b;border-radius:6px;padding:6px 10px;min-width:64px;font-size:13px;cursor:pointer}
+.d{color:#bdbdbd;font-size:13px}
+.foot{font-size:12px;color:#8a8a8a;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+
+<div id="splash" class="screen on">
+<h1>Sorry for the wait</h1>
+<button id="enter">Tap to enter</button>
+</div>
+
+<div id="main" class="screen">
+<div class="top">
+<p class="a">NAviOr's Light Records</p>
+<p class="b">in association with Zalim presents:</p>
+<p class="c">THE MARCO PLARTFORM</p>
+</div>
+<p class="now">Now available</p>
+<img class="cover" src="cover.jpg" alt="Sorry For The Weight (Deluxe) cover" onerror="this.style.visibility='hidden'">
+<p class="rt">Sorry For The Weight (Deluxe)</p>
+<p class="ar">Matinda</p>
+<p class="an">2 year anniversary edition</p>
+<div id="list"></div>
+<p class="foot">More releases coming to the Plartform</p>
+</div>
+
+<script>
+var tracks=[
+["SFTW Freestyle","sftw_freestyle.mp3"],
+["Family Ties","family_ties.mp3"],
+["Mama's Stove","mamas_stove.mp3"],
+["Martinda 2","martinda_2.mp3"],
+["Martinda 3","martinda_3.mp3"]
+];
+var audio=new Audio(),cur=-1,list=document.getElementById("list");
+
+tracks.forEach(function(t,i){
+var row=document.createElement("div");row.className="row";
+var n=document.createElement("span");n.className="n";n.textContent=i+1;
+var name=document.createElement("span");name.className="t";name.textContent=t[0];
+var p=document.createElement("button");p.className="p";p.textContent="Play";
+p.onclick=function(){toggle(i)};
+var d=document.createElement("a");d.className="d";d.textContent="Download";d.href=t[1];d.download=t[0]+".mp3";
+row.appendChild(n);row.appendChild(name);row.appendChild(p);row.appendChild(d);
+list.appendChild(row);
+});
+
+function paint(){
+var rows=list.children;
+for(var i=0;i<rows.length;i++){
+rows[i].classList.toggle("on",i===cur);
+rows[i].querySelector(".p").textContent=(i===cur&&!audio.paused)?"Pause":"Play";
+}
+}
+function go(){var r=audio.play();if(r&&r.catch){r.catch(function(){})}}
+function toggle(i){
+if(i===cur){if(audio.paused){go()}else{audio.pause()}}
+else{cur=i;audio.src=tracks[i][1];go()}
+paint();
+}
+audio.onplay=paint;audio.onpause=paint;
+audio.onended=function(){if(cur<tracks.length-1){toggle(cur+1)}else{cur=-1;paint()}};
+
+document.getElementById("enter").onclick=function(){
+document.getElementById("splash").classList.remove("on");
+document.getElementById("main").classList.add("on");
+window.scrollTo(0,0);
+};
+</script>
+</body>
+</html>
