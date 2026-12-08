@@ -63,13 +63,15 @@ var tracks=[
 ];
 var audio=new Audio(),cur=-1,list=document.getElementById("list");
 
+function url(f){return encodeURIComponent(f)}
+
 tracks.forEach(function(t,i){
 var row=document.createElement("div");row.className="row";
 var n=document.createElement("span");n.className="n";n.textContent=i+1;
 var name=document.createElement("span");name.className="t";name.textContent=t[0];
 var p=document.createElement("button");p.className="p";p.textContent="Play";
 p.onclick=function(){toggle(i)};
-var d=document.createElement("a");d.className="d";d.textContent="Download";d.href=t[1];d.download=t[0]+".mp3";
+var d=document.createElement("a");d.className="d";d.textContent="Download";d.href=url(t[1]);d.download=t[0]+".mp3";
 row.appendChild(n);row.appendChild(name);row.appendChild(p);row.appendChild(d);
 list.appendChild(row);
 });
@@ -84,7 +86,7 @@ rows[i].querySelector(".p").textContent=(i===cur&&!audio.paused)?"Pause":"Play";
 function go(){var r=audio.play();if(r&&r.catch){r.catch(function(){})}}
 function toggle(i){
 if(i===cur){if(audio.paused){go()}else{audio.pause()}}
-else{cur=i;audio.src=tracks[i][1];go()}
+else{cur=i;audio.src=url(tracks[i][1]);go()}
 paint();
 }
 audio.onplay=paint;audio.onpause=paint;
