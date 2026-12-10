@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.screen{display:none;min-height:100vh;padding:28px 18px 136px;max-width:480px;margin:0 auto}
+.screen{display:none;min-height:100vh;padding:28px 18px 140px;max-width:480px;margin:0 auto}
 .screen.on{display:block;animation:fadein .7s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -38,24 +38,42 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .ar{font-size:14px;color:#d0d0d0;text-align:center;margin-top:4px;font-weight:600}
 .an{font-size:13px;color:#ff4d50;text-align:center;margin-bottom:18px}
 #list{background:rgba(0,0,0,.5);border:1px solid rgba(229,56,59,.5);border-radius:10px;padding:0 14px}
-.row{display:flex;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .row:last-child{border-bottom:0}
 .row.on .t{color:#ff4d50}
 .row.locked .t{color:#a8a8a8}
-.n{width:16px;font-size:13px;color:#a8a8a8}
+.n{width:18px;font-size:13px;color:#a8a8a8}
 .t{flex:1;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p{background:transparent;color:#ff4d50;border:1px solid #ff4d50;border-radius:6px;padding:6px 9px;min-width:58px;font-size:12px;cursor:pointer}
+.p{background:transparent;color:#ff4d50;border:1px solid #ff4d50;border-radius:6px;padding:6px 10px;min-width:64px;font-size:13px;cursor:pointer}
 .row.locked .p{color:#a8a8a8;border-color:#666}
-.lbtn{background:transparent;color:#d0d0d0;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:6px 8px;font-size:12px;cursor:pointer}
-.lbtn:hover{border-color:#ff4d50;color:#fff}
-.d{color:#d0d0d0;font-size:12px;cursor:pointer;text-decoration:underline}
+.d{color:#d0d0d0;font-size:13px;cursor:pointer;text-decoration:underline}
 .foot{font-size:12px;color:#a8a8a8;text-align:center;margin-top:18px}
 
-/* Bottom Now Playing Bar */
-#player{display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-top:1px solid rgba(255,77,80,.4);padding:10px 14px 14px;z-index:20}
-#player.on{display:block}
-.p-inner{max-width:480px;margin:0 auto}
-.p-title{font-size:13px;font-weight:600;color:#f5f5f5;text-align:center;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Pull-Up Player */
+#player{display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-top:1px solid rgba(255,77,80,.45);padding:8px 14px 14px;z-index:20;transition:height .28s ease,padding .28s ease}
+#player.on{display:block;height:auto}
+#player.expanded{top:0;height:100vh;background:#0e0e0e;border-top:0;padding:14px 16px 20px;display:flex;flex-direction:column}
+.p-inner{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%}
+.pull-zone{cursor:pointer;user-select:none;touch-action:none;padding-bottom:6px;text-align:center}
+.grip{width:38px;height:4px;border-radius:999px;background:rgba(255,255,255,.28);margin:0 auto 6px}
+.p-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p-title{flex:1;font-size:13px;font-weight:600;color:#f5f5f5;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pull-lbl{font-size:11px;color:#ff4d50;font-weight:600;flex-shrink:0}
+
+/* Stage shown when pulled up: synced lyrics if sync ON, cover if sync OFF */
+.p-stage{display:none;flex:1;min-height:0;margin:10px 0 12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#131313;overflow:hidden}
+#player.expanded .p-stage{display:flex;flex-direction:column}
+.p-lyrics{flex:1;overflow-y:auto;padding:18px 14px 90px;scroll-behavior:smooth;display:none}
+.p-lyrics.on{display:block}
+.lline{padding:8px 10px;border-radius:8px;font-size:17px;line-height:1.45;color:#8e8e8e;cursor:pointer;transition:color .2s ease,background .2s ease}
+.lline:hover{color:#d0d0d0;background:rgba(255,255,255,.04)}
+.lline.active{color:#fff;background:rgba(255,77,80,.18);font-weight:700}
+
+.p-cover-wrap{flex:1;display:none;align-items:center;justify-content:center;padding:18px}
+.p-cover-wrap.on{display:flex}
+.p-cover{width:min(74vw,300px);aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.75);background:#1a1a1a}
+
+.p-controls{margin-top:auto}
 .p-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .p-time{font-size:11px;color:#a8a8a8;min-width:34px;font-variant-numeric:tabular-nums}
 .p-time.r{text-align:right}
@@ -63,32 +81,15 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .p-btns{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .ctrl{background:#1f1f1f;color:#f5f5f5;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:6px 9px;font-size:12px;cursor:pointer}
 .ctrl.main{background:#ff4d50;color:#fff;border-color:#ff4d50;font-weight:600;min-width:60px}
+.ctrl.sync-btn.on{background:rgba(255,77,80,.18);color:#ff4d50;border-color:#ff4d50;font-weight:600}
 .ctrl:disabled{opacity:.4;cursor:default}
 
-/* Lyrics Sheet */
-#lyricsModal{display:none;position:fixed;inset:0;background:rgba(11,11,11,.96);z-index:40;flex-direction:column}
-#lyricsModal.on{display:flex;animation:fadein .25s ease both}
-.l-head{max-width:480px;width:100%;margin:0 auto;padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.12)}
-.l-meta{min-width:0}
-.l-song{font-size:16px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.l-hint{font-size:11px;color:#a8a8a8;margin-top:2px}
-.l-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.sync-btn{background:#1f1f1f;color:#a8a8a8;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
-.sync-btn.on{background:rgba(255,77,80,.18);color:#ff4d50;border-color:#ff4d50}
-.close-btn{background:#1f1f1f;color:#f5f5f5;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer}
-.l-body{max-width:480px;width:100%;margin:0 auto;flex:1;overflow-y:auto;padding:24px 18px 150px;scroll-behavior:smooth}
-.lline{padding:8px 10px;border-radius:8px;font-size:17px;line-height:1.45;color:#8e8e8e;transition:color .2s ease,background .2s ease,transform .2s ease}
-.l-body.synced .lline{cursor:pointer}
-.l-body.synced .lline:hover{color:#d0d0d0;background:rgba(255,255,255,.04)}
-.l-body.synced .lline.active{color:#fff;background:rgba(255,77,80,.16);font-weight:700;transform:scale(1.01)}
-.l-body.free .lline{color:#e6e6e6;cursor:default}
-
-#toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%) translateY(20px);background:#ff4d50;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s ease;max-width:90%;text-align:center;z-index:50}
+#toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%) translateY(20px);background:#ff4d50;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s ease;max-width:90%;text-align:center;z-index:30}
 #toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (prefers-reduced-motion:reduce){
 .cursor,.dots span{animation:none}
-.l-body{scroll-behavior:auto}
+#player,.p-lyrics{transition:none;scroll-behavior:auto}
 }
 </style>
 </head>
@@ -122,7 +123,22 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 
 <div id="player">
 <div class="p-inner">
+<div id="pullZone" class="pull-zone" role="button" tabindex="0" aria-expanded="false">
+<div class="grip"></div>
+<div class="p-head-row">
 <div id="pTitle" class="p-title">No track selected</div>
+<span id="pullLbl" class="pull-lbl">Pull up</span>
+</div>
+</div>
+
+<div id="pStage" class="p-stage">
+<div id="pLyrics" class="p-lyrics on"></div>
+<div id="pCoverWrap" class="p-cover-wrap">
+<img class="p-cover" src="cover.jpg.jpg" alt="Sorry For The Weight cover">
+</div>
+</div>
+
+<div class="p-controls">
 <div class="p-bar">
 <span id="curTime" class="p-time">0:00</span>
 <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek position">
@@ -134,23 +150,10 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 <button id="playBtn" class="ctrl main" type="button">Play</button>
 <button id="fwdBtn" class="ctrl" type="button">+10s</button>
 <button id="nextBtn" class="ctrl" type="button">Next</button>
-<button id="barLyricsBtn" class="ctrl" type="button">Lyrics</button>
+<button id="syncToggle" class="ctrl sync-btn on" type="button">Sync: ON</button>
 </div>
 </div>
 </div>
-
-<div id="lyricsModal" aria-hidden="true">
-<div class="l-head">
-<div class="l-meta">
-<div id="lSong" class="l-song">Track Lyrics</div>
-<div id="lHint" class="l-hint">Tap any line to jump the song there</div>
-</div>
-<div class="l-actions">
-<button id="syncToggle" class="sync-btn on" type="button">Sync: ON</button>
-<button id="closeLyrics" class="close-btn" type="button">Close</button>
-</div>
-</div>
-<div id="lBody" class="l-body synced"></div>
 </div>
 
 <div id="toast">Sorry for the wait, coming out soon!!</div>
@@ -340,11 +343,6 @@ var tracks=[
 "[00:44.00]Matinda rich by billions, the rest poor\n"+
 "[00:46.20]Matinda wealthy by far like the glorious Solomon\n"+
 "[00:48.80]Like the ground is my floor\n"+
-"[00:50.20]Like out of your belly shall flow rivers of living waters\n"+
-"[00:53.20]I prosper oichimana\n"+
-"[00:54.80]Like the Ruach HaKodesh who hovered above the waters\n"+
-"[00:57.80]I profess the bread of life, the sky manna\n"+
-"[01:00.50]Like the old times when God spoke through his prophets\n"+
 "[01:02.80]But speaks to his son now, Matinda Goma\n"+
 "[01:05.20]Agabus, the lord of the tides\n"+
 "[01:07.20]A god in Psalm 83 verse 6\n"+
@@ -398,12 +396,12 @@ return {t:parseInt(m[1],10)*60+parseFloat(m[2]),text:m[3]};
 var parsedLyrics=tracks.map(function(tr){return parseLRC(tr[3])});
 
 var audio=new Audio(),cur=-1,pending=-1,delayT,seeking=false,list=document.getElementById("list"),toastT;
-var player=document.getElementById("player"),pTitle=document.getElementById("pTitle");
+var player=document.getElementById("player"),pullZone=document.getElementById("pullZone"),pullLbl=document.getElementById("pullLbl"),pTitle=document.getElementById("pTitle");
+var pLyrics=document.getElementById("pLyrics"),pCoverWrap=document.getElementById("pCoverWrap"),syncToggle=document.getElementById("syncToggle");
 var seek=document.getElementById("seek"),curTime=document.getElementById("curTime"),durTime=document.getElementById("durTime");
-var prevBtn=document.getElementById("prevBtn"),rewBtn=document.getElementById("rewBtn"),playBtn=document.getElementById("playBtn"),fwdBtn=document.getElementById("fwdBtn"),nextBtn=document.getElementById("nextBtn"),barLyricsBtn=document.getElementById("barLyricsBtn");
+var prevBtn=document.getElementById("prevBtn"),rewBtn=document.getElementById("rewBtn"),playBtn=document.getElementById("playBtn"),fwdBtn=document.getElementById("fwdBtn"),nextBtn=document.getElementById("nextBtn");
 
-var lyricsModal=document.getElementById("lyricsModal"),lSong=document.getElementById("lSong"),lHint=document.getElementById("lHint"),lBody=document.getElementById("lBody"),syncToggle=document.getElementById("syncToggle"),closeLyrics=document.getElementById("closeLyrics");
-var lyricTrack=-1,syncEnabled=true,activeLineIdx=-1;
+var expanded=false,syncEnabled=true,renderedTrack=-1,activeLineIdx=-1,touchStartY=null;
 
 function url(f){return encodeURIComponent(f)}
 function fmt(s){
@@ -431,21 +429,18 @@ var row=document.createElement("div");row.className="row"+(t[2]?" locked":"");
 var n=document.createElement("span");n.className="n";n.textContent=i+1;
 var name=document.createElement("span");name.className="t";name.textContent=t[0];
 var p=document.createElement("button");p.className="p";
-var l=document.createElement("button");l.className="lbtn";l.type="button";l.textContent="Lyrics";
 var d=document.createElement("a");d.className="d";d.textContent="Download";
 if(t[2]){
 p.textContent="\uD83D\uDD12 Soon";
 p.onclick=toast;
-l.onclick=toast;
 d.href="#";
 d.onclick=function(e){e.preventDefault();toast();soonFile()};
 }else{
 p.textContent="Play";
 p.onclick=function(){toggle(i)};
-l.onclick=function(){openLyrics(i)};
 d.href=url(t[1]);d.download=t[0]+".mp3";
 }
-row.appendChild(n);row.appendChild(name);row.appendChild(p);row.appendChild(l);row.appendChild(d);
+row.appendChild(n);row.appendChild(name);row.appendChild(p);row.appendChild(d);
 list.appendChild(row);
 });
 
@@ -457,6 +452,73 @@ function hasNext(){
 for(var i=cur+1;i<tracks.length;i++){if(!tracks[i][2])return true}
 return false;
 }
+
+function renderStage(){
+var idx=(pending!==-1)?pending:cur;
+syncToggle.classList.toggle("on",syncEnabled);
+syncToggle.textContent=syncEnabled?"Sync: ON":"Sync: OFF";
+if(syncEnabled){
+pLyrics.classList.add("on");
+pCoverWrap.classList.remove("on");
+if(idx!==-1&&idx!==renderedTrack){
+renderedTrack=idx;
+activeLineIdx=-1;
+pLyrics.innerHTML="";
+parsedLyrics[idx].forEach(function(item){
+var div=document.createElement("div");
+div.className="lline";
+div.textContent=item.text;
+div.onclick=function(){
+if(cur===idx){
+if(isFinite(audio.duration)){
+audio.currentTime=Math.min(audio.duration,item.t);
+}
+if(audio.paused)go();
+}else{
+startTrackAt(idx,item.t);
+}
+syncLyrics(true);
+};
+pLyrics.appendChild(div);
+});
+pLyrics.scrollTop=0;
+}
+syncLyrics(true);
+}else{
+pLyrics.classList.remove("on");
+pCoverWrap.classList.add("on");
+}
+}
+
+function setExpanded(val){
+expanded=val;
+player.classList.toggle("expanded",expanded);
+pullZone.setAttribute("aria-expanded",expanded?"true":"false");
+pullLbl.textContent=expanded?"Pull down":"Pull up";
+if(expanded)renderStage();
+}
+
+pullZone.onclick=function(){
+if((pending!==-1||cur!==-1))setExpanded(!expanded);
+};
+pullZone.onkeydown=function(e){
+if(e.key==="Enter"||e.key===" "){e.preventDefault();pullZone.click()}
+};
+pullZone.addEventListener("touchstart",function(e){
+if(e.touches.length===1)touchStartY=e.touches[0].clientY;
+},{passive:true});
+pullZone.addEventListener("touchend",function(e){
+if(touchStartY===null||!e.changedTouches.length)return;
+var dy=e.changedTouches[0].clientY-touchStartY;
+touchStartY=null;
+if(dy<-35&&!expanded)setExpanded(true);
+else if(dy>35&&expanded)setExpanded(false);
+},{passive:true});
+
+syncToggle.onclick=function(){
+syncEnabled=!syncEnabled;
+renderStage();
+};
 
 function paint(){
 var rows=list.children;
@@ -473,7 +535,9 @@ pTitle.textContent=tracks[idx][0]+(pending===idx?" (starting in 2s...)":"");
 playBtn.textContent=(pending===idx)?"...":(!audio.paused&&cur===idx)?"Pause":"Play";
 prevBtn.disabled=!hasPrev();
 nextBtn.disabled=!hasNext();
+if(expanded)renderStage();
 }else{
+setExpanded(false);
 player.classList.remove("on");
 }
 }
@@ -529,71 +593,22 @@ syncLyrics(true);
 cur=i;audio.src=url(tracks[i][1]);go();
 }
 paint();
-if(lyricsModal.classList.contains("on")&&i!==lyricTrack){
-openLyrics(i);
-}
-}
-
-/* Lyrics Viewer + Sync Control */
-function updateSyncUI(){
-syncToggle.classList.toggle("on",syncEnabled);
-syncToggle.textContent=syncEnabled?"Sync: ON":"Sync: OFF";
-lBody.classList.toggle("synced",syncEnabled);
-lBody.classList.toggle("free",!syncEnabled);
-lHint.textContent=syncEnabled?"Tap any line to jump the song there":"Sync off — scroll and read freely";
-if(!syncEnabled){
-activeLineIdx=-1;
-var lines=lBody.children;
-for(var i=0;i<lines.length;i++){lines[i].classList.remove("active")}
-}else{
-syncLyrics(true);
-}
-}
-
-function openLyrics(i){
-if(tracks[i][2]){toast();return}
-lyricTrack=i;
-activeLineIdx=-1;
-lSong.textContent=tracks[i][0];
-lBody.innerHTML="";
-var lines=parsedLyrics[i];
-lines.forEach(function(item,idx){
-var div=document.createElement("div");
-div.className="lline";
-div.textContent=item.text;
-div.onclick=function(){
-if(!syncEnabled)return;
-if(cur===i){
-if(isFinite(audio.duration)){
-audio.currentTime=Math.min(audio.duration,item.t);
-}
-if(audio.paused)go();
-}else{
-startTrackAt(i,item.t);
-}
-syncLyrics(true);
-};
-lBody.appendChild(div);
-});
-lyricsModal.classList.add("on");
-lyricsModal.setAttribute("aria-hidden","false");
-lBody.scrollTop=0;
-updateSyncUI();
 }
 
 function syncLyrics(forceScroll){
-if(!syncEnabled||!lyricsModal.classList.contains("on"))return;
-var lines=parsedLyrics[lyricTrack];
+var idx=(pending!==-1)?pending:cur;
+if(!syncEnabled||!expanded||idx===-1)return;
+var lines=parsedLyrics[idx];
 if(!lines||!lines.length)return;
 var nextActive=-1;
-if(cur===lyricTrack){
+if(cur===idx){
 var t=audio.currentTime+0.15;
 for(var i=0;i<lines.length;i++){
 if(t>=lines[i].t){nextActive=i}else{break}
 }
 }
 if(nextActive!==activeLineIdx||forceScroll){
-var els=lBody.children;
+var els=pLyrics.children;
 if(activeLineIdx>=0&&els[activeLineIdx])els[activeLineIdx].classList.remove("active");
 activeLineIdx=nextActive;
 if(activeLineIdx>=0&&els[activeLineIdx]){
@@ -604,19 +619,6 @@ els[activeLineIdx].scrollIntoView({block:"center",behavior:"smooth"});
 }
 }
 }
-
-syncToggle.onclick=function(){
-syncEnabled=!syncEnabled;
-updateSyncUI();
-};
-closeLyrics.onclick=function(){
-lyricsModal.classList.remove("on");
-lyricsModal.setAttribute("aria-hidden","true");
-};
-barLyricsBtn.onclick=function(){
-var idx=(pending!==-1)?pending:cur;
-if(idx!==-1)openLyrics(idx);
-};
 
 playBtn.onclick=function(){
 var idx=(pending!==-1)?pending:cur;
