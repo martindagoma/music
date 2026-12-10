@@ -144,4 +144,95 @@ rows[i].querySelector(".p").textContent=(i===pending)?"...":(i===cur&&!audio.pau
 }
 function go(){var r=audio.play();if(r&&r.catch){r.catch(function(){})}}
 function toggle(i){
-if(tracks[i][2]){
+if(tracks[i][2]){toast();return}
+if(pending===i){
+clearTimeout(delayT);
+pending=-1;
+paint();
+return;
+}
+clearTimeout(delayT);
+pending=-1;
+if(i===cur){
+if(audio.paused){go()}else{audio.pause()}
+}else if(i===0){
+audio.pause();
+cur=-1;
+pending=0;
+audio.src=url(tracks[0][1]);
+audio.load();
+pending=0;
+delayT=setTimeout(function(){
+pending=-1;
+cur=0;
+go();
+paint();
+},2000);
+}else{
+cur=i;audio.src=url(tracks[i][1]);go();
+}
+paint();
+}
+audio.onplay=paint;audio.onpause=paint;
+audio.onended=function(){
+var next=cur+1;
+if(next<tracks.length&&!tracks[next][2]){toggle(next)}else{cur=-1;paint()}
+};
+
+// ---------- Intro: types itself, no tap needed ----------
+function type(el,text,speed,done){
+var i=0;
+(function step(){
+if(i<text.length){el.textContent+=text.charAt(i++);setTimeout(step,speed)}
+else if(done){done()}
+})();
+}
+function wait(ms,fn){setTimeout(fn,ms)}
+
+function enter(){
+var splash=document.getElementById("splash");
+splash.classList.add("leave");
+wait(800,function(){
+splash.classList.remove("on","leave");
+document.getElementById("main").classList.add("on");
+window.scrollTo(0,0);
+});
+}
+
+function intro(){
+var t1=document.getElementById("t1"),
+    dots=document.getElementById("dots"),
+    c1=document.getElementById("c1"),
+    t2=document.getElementById("t2"),
+    c2=document.getElementById("c2");
+wait(500,function(){
+type(t1,"Sorry",170,function(){
+c1.style.display="none";
+dots.style.display="inline";           // "Sorry..." loading
+wait(2200,function(){
+dots.style.display="none";
+t1.textContent="Sorry";
+c1.style.display="none";
+c2.style.display="inline-block";
+type(t2,"for the wait",110,function(){
+wait(900,function(){
+t2.textContent="for the weight!!!";       // wait -> weight
+t2.classList.add("flash");
+wait(700,function(){
+t2.textContent="for the weight";
+wait(500,function(){
+type(document.getElementById("t3"),"Second year anniversary edition",45,function(){
+wait(1800,enter);
+});
+});
+});
+});
+});
+});
+});
+});
+}
+intro();
+</script>
+</body>
+</html>
