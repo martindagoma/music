@@ -7,8 +7,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 1.4s ease .2s;background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.68)),url(cover.jpg.jpg) center/cover no-repeat}
-body.reveal::before{opacity:1}
 .screen{display:none;min-height:100vh;padding:28px 18px;max-width:480px;margin:0 auto}
 .screen.on{display:block;animation:fadein .7s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -16,9 +14,11 @@ body.reveal::before{opacity:1}
 #splash{max-width:none;overflow:hidden}
 #splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:none;transition:opacity .8s ease}
 #splash.leave{opacity:0}
-.big{font-size:clamp(46px,13vw,96px);font-weight:600;line-height:1.1;min-height:1.1em;letter-spacing:.5px}
-#l1{margin-bottom:6px}
+.wrap{position:relative;display:inline-block;text-align:left;white-space:nowrap;font-size:clamp(30px,9vw,80px);font-weight:600;line-height:1.25}
+.ghost{visibility:hidden}
+.live{position:absolute;left:0;top:0}
 #l2{color:#ff4d50}
+.sub{font-size:.36em;font-weight:500;color:#d0d0d0;margin-top:.5em;letter-spacing:.3px}
 .cursor{display:inline-block;width:.07em;height:.9em;background:#f5f5f5;margin-left:4px;vertical-align:-.08em;animation:blink .7s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .dots span{animation:dot 1.2s infinite both}
@@ -32,9 +32,10 @@ body.reveal::before{opacity:1}
 .a{font-size:12px;color:#d0d0d0}
 .b{font-size:12px;color:#a8a8a8;margin:2px 0 8px}
 .c{font-size:24px;font-weight:500;color:#ff4d50;line-height:1.2}
-.now{font-size:12px;color:#a8a8a8;text-align:center;margin:26px 0 10px}
-.rt{font-size:18px;font-weight:500;text-align:center}
-.ar{font-size:13px;color:#d0d0d0;text-align:center;margin-top:2px}
+.now{font-size:12px;color:#a8a8a8;text-align:center;margin:22px 0 14px}
+.cover{display:block;width:min(78vw,320px);aspect-ratio:1/1;object-fit:cover;margin:0 auto 18px;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.7);background:#1a1a1a}
+.rt{font-size:22px;font-weight:700;text-align:center}
+.ar{font-size:14px;color:#d0d0d0;text-align:center;margin-top:4px;font-weight:600}
 .an{font-size:13px;color:#ff4d50;text-align:center;margin-bottom:18px}
 #list{background:rgba(0,0,0,.5);border:1px solid rgba(229,56,59,.5);border-radius:10px;padding:0 14px}
 .row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -58,8 +59,14 @@ body.reveal::before{opacity:1}
 <body>
 
 <div id="splash" class="screen on">
-<div id="l1" class="big"><span id="t1"></span><span id="dots" class="dots" style="display:none"><span>.</span><span>.</span><span>.</span></span><span id="c1" class="cursor"></span></div>
-<div id="l2" class="big"><span id="t2"></span><span id="c2" class="cursor" style="display:none"></span></div>
+<div class="wrap">
+<div class="ghost">Sorry<br>for the weight<div class="sub">Second year anniversary edition</div></div>
+<div class="live">
+<div id="l1"><span id="t1"></span><span id="dots" class="dots" style="display:none"><span>.</span><span>.</span><span>.</span></span><span id="c1" class="cursor"></span></div>
+<div id="l2"><span id="t2"></span><span id="c2" class="cursor" style="display:none"></span></div>
+<div id="l3" class="sub"><span id="t3"></span></div>
+</div>
+</div>
 </div>
 
 <div id="main" class="screen">
@@ -69,9 +76,10 @@ body.reveal::before{opacity:1}
 <p class="c">THE MARCO PLARTFORM</p>
 </div>
 <p class="now">Now available</p>
+<img class="cover" src="cover.jpg.jpg" alt="Sorry For The Weight cover">
 <p class="rt">Sorry For The Weight (Deluxe)</p>
-<p class="ar">Matinda</p>
-<p class="an">2 year anniversary edition</p>
+<p class="ar">Done by MATINDA</p>
+<p class="an">Second year anniversary edition</p>
 <div id="list"></div>
 <p class="foot">More releases coming to the Plartform</p>
 </div>
@@ -159,7 +167,6 @@ function wait(ms,fn){setTimeout(fn,ms)}
 function enter(){
 var splash=document.getElementById("splash");
 splash.classList.add("leave");
-document.body.classList.add("reveal");
 wait(800,function(){
 splash.classList.remove("on","leave");
 document.getElementById("main").classList.add("on");
@@ -179,16 +186,20 @@ c1.style.display="none";
 dots.style.display="inline";           // "Sorry..." loading
 wait(2200,function(){
 dots.style.display="none";
-t1.textContent="Sorry ";
+t1.textContent="Sorry";
 c1.style.display="none";
 c2.style.display="inline-block";
 type(t2,"for the wait",110,function(){
 wait(900,function(){
-t2.textContent="for the weight";       // wait -> weight
+t2.textContent="for the weight!!!";       // wait -> weight
 t2.classList.add("flash");
 wait(700,function(){
-t2.textContent="for the weight!!!";
+t2.textContent="for the weight";
+wait(500,function(){
+type(document.getElementById("t3"),"Second year anniversary edition",45,function(){
 wait(1800,enter);
+});
+});
 });
 });
 });
