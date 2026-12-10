@@ -7,11 +7,11 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.screen{display:none;min-height:100vh;padding:28px 18px;max-width:480px;margin:0 auto}
+.screen{display:none;min-height:100vh;padding:28px 18px 136px;max-width:480px;margin:0 auto}
 .screen.on{display:block;animation:fadein .7s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-#splash{max-width:none;overflow:hidden}
+#splash{max-width:none;overflow:hidden;padding-bottom:28px}
 #splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:none;transition:opacity .8s ease}
 #splash.leave{opacity:0}
 .wrap{position:relative;display:inline-block;text-align:left;white-space:nowrap;font-size:clamp(30px,9vw,80px);font-weight:600;line-height:1.25}
@@ -48,7 +48,21 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .row.locked .p{color:#a8a8a8;border-color:#666}
 .d{color:#d0d0d0;font-size:13px;cursor:pointer;text-decoration:underline}
 .foot{font-size:12px;color:#a8a8a8;text-align:center;margin-top:18px}
-#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:#ff4d50;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s ease;max-width:90%;text-align:center}
+
+#player{display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-top:1px solid rgba(255,77,80,.4);padding:10px 14px 14px;z-index:20}
+#player.on{display:block}
+.p-inner{max-width:480px;margin:0 auto}
+.p-title{font-size:13px;font-weight:600;color:#f5f5f5;text-align:center;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.p-time{font-size:11px;color:#a8a8a8;min-width:34px;font-variant-numeric:tabular-nums}
+.p-time.r{text-align:right}
+#seek{flex:1;accent-color:#ff4d50;cursor:pointer;height:4px}
+.p-btns{display:flex;align-items:center;justify-content:center;gap:8px}
+.ctrl{background:#1f1f1f;color:#f5f5f5;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+.ctrl.main{background:#ff4d50;color:#fff;border-color:#ff4d50;font-weight:600;min-width:64px}
+.ctrl:disabled{opacity:.4;cursor:default}
+
+#toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%) translateY(20px);background:#ff4d50;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s ease;max-width:90%;text-align:center;z-index:30}
 #toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (prefers-reduced-motion:reduce){
@@ -84,6 +98,24 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 <p class="foot">More releases coming to the Plartform</p>
 </div>
 
+<div id="player">
+<div class="p-inner">
+<div id="pTitle" class="p-title">No track selected</div>
+<div class="p-bar">
+<span id="curTime" class="p-time">0:00</span>
+<input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek position">
+<span id="durTime" class="p-time r">0:00</span>
+</div>
+<div class="p-btns">
+<button id="prevBtn" class="ctrl" type="button">Prev</button>
+<button id="rewBtn" class="ctrl" type="button">-10s</button>
+<button id="playBtn" class="ctrl main" type="button">Play</button>
+<button id="fwdBtn" class="ctrl" type="button">+10s</button>
+<button id="nextBtn" class="ctrl" type="button">Next</button>
+</div>
+</div>
+</div>
+
 <div id="toast">Sorry for the wait, coming out soon!!</div>
 
 <script>
@@ -95,9 +127,17 @@ var tracks=[
 ["Martinda 2","martinda 2.mp3",false],
 ["Martinda 3","Martinda 3.mp3",true]
 ];
-var audio=new Audio(),cur=-1,pending=-1,delayT,list=document.getElementById("list"),toastT;
+var audio=new Audio(),cur=-1,pending=-1,delayT,seeking=false,list=document.getElementById("list"),toastT;
+var player=document.getElementById("player"),pTitle=document.getElementById("pTitle");
+var seek=document.getElementById("seek"),curTime=document.getElementById("curTime"),durTime=document.getElementById("durTime");
+var prevBtn=document.getElementById("prevBtn"),rewBtn=document.getElementById("rewBtn"),playBtn=document.getElementById("playBtn"),fwdBtn=document.getElementById("fwdBtn"),nextBtn=document.getElementById("nextBtn");
 
 function url(f){return encodeURIComponent(f)}
+function fmt(s){
+if(!isFinite(s)||s<0)return "0:00";
+var m=Math.floor(s/60),sec=Math.floor(s%60);
+return m+":"+(sec<10?"0":"")+sec;
+}
 function toast(){
 var t=document.getElementById("toast");
 t.classList.add("show");
@@ -133,6 +173,15 @@ row.appendChild(n);row.appendChild(name);row.appendChild(p);row.appendChild(d);
 list.appendChild(row);
 });
 
+function hasPrev(){
+for(var i=cur-1;i>=0;i--){if(!tracks[i][2])return true}
+return false;
+}
+function hasNext(){
+for(var i=cur+1;i<tracks.length;i++){if(!tracks[i][2])return true}
+return false;
+}
+
 function paint(){
 var rows=list.children;
 for(var i=0;i<rows.length;i++){
@@ -140,6 +189,16 @@ if(tracks[i][2]){continue}
 var active=(i===cur||i===pending);
 rows[i].classList.toggle("on",active);
 rows[i].querySelector(".p").textContent=(i===pending)?"...":(i===cur&&!audio.paused)?"Pause":"Play";
+}
+var idx=(pending!==-1)?pending:cur;
+if(idx!==-1){
+player.classList.add("on");
+pTitle.textContent=tracks[idx][0]+(pending===idx?" (starting in 2s...)":"");
+playBtn.textContent=(pending===idx)?"...":(!audio.paused&&cur===idx)?"Pause":"Play";
+prevBtn.disabled=!hasPrev();
+nextBtn.disabled=!hasNext();
+}else{
+player.classList.remove("on");
 }
 }
 function go(){var r=audio.play();if(r&&r.catch){r.catch(function(){})}}
@@ -161,7 +220,9 @@ cur=-1;
 pending=0;
 audio.src=url(tracks[0][1]);
 audio.load();
-pending=0;
+seek.value=0;
+curTime.textContent="0:00";
+durTime.textContent="0:00";
 delayT=setTimeout(function(){
 pending=-1;
 cur=0;
@@ -173,10 +234,55 @@ cur=i;audio.src=url(tracks[i][1]);go();
 }
 paint();
 }
+
+playBtn.onclick=function(){
+var idx=(pending!==-1)?pending:cur;
+if(idx!==-1)toggle(idx);
+};
+prevBtn.onclick=function(){
+for(var i=cur-1;i>=0;i--){if(!tracks[i][2]){toggle(i);return}}
+};
+nextBtn.onclick=function(){
+for(var i=cur+1;i<tracks.length;i++){if(!tracks[i][2]){toggle(i);return}}
+};
+rewBtn.onclick=function(){
+if(cur===-1||!isFinite(audio.duration))return;
+audio.currentTime=Math.max(0,audio.currentTime-10);
+};
+fwdBtn.onclick=function(){
+if(cur===-1||!isFinite(audio.duration))return;
+audio.currentTime=Math.min(audio.duration,audio.currentTime+10);
+};
+
+seek.oninput=function(){
+seeking=true;
+if(isFinite(audio.duration)){
+curTime.textContent=fmt((seek.value/100)*audio.duration);
+}
+};
+seek.onchange=function(){
+if(isFinite(audio.duration)){
+audio.currentTime=(seek.value/100)*audio.duration;
+}
+seeking=false;
+};
+
+audio.onloadedmetadata=function(){
+durTime.textContent=fmt(audio.duration);
+if(!seeking)seek.value=0;
+};
+audio.ontimeupdate=function(){
+if(!seeking&&isFinite(audio.duration)&&audio.duration>0){
+seek.value=(audio.currentTime/audio.duration)*100;
+curTime.textContent=fmt(audio.currentTime);
+durTime.textContent=fmt(audio.duration);
+}
+};
 audio.onplay=paint;audio.onpause=paint;
 audio.onended=function(){
 var next=cur+1;
-if(next<tracks.length&&!tracks[next][2]){toggle(next)}else{cur=-1;paint()}
+while(next<tracks.length&&tracks[next][2]){next++}
+if(next<tracks.length){toggle(next)}else{cur=-1;paint()}
 };
 
 // ---------- Intro: types itself, no tap needed ----------
