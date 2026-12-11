@@ -12,9 +12,15 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 @keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 #splash{max-width:none;overflow:hidden;padding-bottom:28px}
-#splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:none;transition:opacity .8s ease}
-#splash.leave{opacity:0}
-.wrap{position:relative;display:inline-block;text-align:left;white-space:nowrap;font-size:clamp(30px,9vw,80px);font-weight:600;line-height:1.25}
+#splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:none}
+.wrap{position:relative;display:inline-block;text-align:left;white-space:nowrap;font-size:clamp(30px,9vw,80px);font-weight:600;line-height:1.25;transform-origin:45% 48%;will-change:transform,opacity}
+#splash.fill .wrap{animation:fillScreen .95s cubic-bezier(.55,.03,.68,.19) forwards}
+#splash.fill{transition:opacity .35s ease .6s;opacity:0}
+@keyframes fillScreen{
+0%{transform:scale(1);opacity:1}
+70%{transform:scale(9);opacity:1}
+100%{transform:scale(18);opacity:0}
+}
 .ghost{visibility:hidden}
 .live{position:absolute;left:0;top:0}
 #l2{color:#ff4d50}
@@ -137,7 +143,7 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 #toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (prefers-reduced-motion:reduce){
-.cursor,.dots span{animation:none}
+.cursor,.dots span,#splash.fill .wrap{animation:none}
 }
 </style>
 </head>
@@ -932,7 +938,7 @@ while(next<tracks.length&&tracks[next][2]){next++}
 if(next<tracks.length){toggle(next)}else{cur=-1;paint()}
 };
 
-// ---------- Intro: types itself, no tap needed ----------
+// ---------- Intro: types itself, then fills screen into main ----------
 function type(el,text,speed,done){
 var i=0;
 (function step(){
@@ -944,9 +950,9 @@ function wait(ms,fn){setTimeout(fn,ms)}
 
 function enter(){
 var splash=document.getElementById("splash");
-splash.classList.add("leave");
-wait(800,function(){
-splash.classList.remove("on","leave");
+splash.classList.add("fill");
+wait(950,function(){
+splash.classList.remove("on","fill");
 document.getElementById("main").classList.add("on");
 window.scrollTo(0,0);
 });
@@ -975,7 +981,7 @@ wait(700,function(){
 t2.textContent="for the weight";
 wait(500,function(){
 type(document.getElementById("t3"),"Second year anniversary edition",45,function(){
-wait(1800,enter);
+wait(1400,enter);
 });
 });
 });
