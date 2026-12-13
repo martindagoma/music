@@ -11,6 +11,36 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .screen.on{display:block;animation:fadein .7s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
+/* Animate text in place when main page shows */
+@keyframes wordInPlace{
+0%{opacity:0;transform:translateY(6px)}
+100%{opacity:1;transform:translateY(0)}
+}
+#main.on .top p,
+#main.on .now,
+#main.on .rt,
+#main.on .ar,
+#main.on .an,
+#main.on .row .t,
+#main.on .foot{
+opacity:0;
+will-change:opacity,transform;
+animation:wordInPlace .55s cubic-bezier(.22,.8,.36,1) forwards;
+}
+#main.on .top p:nth-child(1){animation-delay:.06s}
+#main.on .top p:nth-child(2){animation-delay:.12s}
+#main.on .top p:nth-child(3){animation-delay:.18s}
+#main.on .now{animation-delay:.24s}
+#main.on .rt{animation-delay:.30s}
+#main.on .ar{animation-delay:.36s}
+#main.on .an{animation-delay:.42s}
+#main.on .row:nth-child(1) .t{animation-delay:.46s}
+#main.on .row:nth-child(2) .t{animation-delay:.51s}
+#main.on .row:nth-child(3) .t{animation-delay:.56s}
+#main.on .row:nth-child(4) .t{animation-delay:.61s}
+#main.on .row:nth-child(5) .t{animation-delay:.66s}
+#main.on .foot{animation-delay:.72s}
+
 #splash{max-width:none;overflow:hidden;padding-bottom:28px}
 #splash.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:none}
 .wrap{position:relative;display:inline-block;text-align:left;white-space:nowrap;font-size:clamp(30px,9vw,80px);font-weight:600;line-height:1.25;transform-origin:45% 48%;will-change:transform,opacity}
@@ -126,7 +156,7 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 #toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (prefers-reduced-motion:reduce){
-.cursor,#splash.fill .wrap{animation:none}
+.cursor,#splash.fill .wrap,#main.on .top p,#main.on .now,#main.on .rt,#main.on .ar,#main.on .an,#main.on .row .t,#main.on .foot{animation:none;opacity:1;transform:none}
 }
 </style>
 </head>
@@ -723,7 +753,6 @@ if(dy<-30)setExpanded(true);
 wirePullDown(fvTop,function(){setExpanded(false)});
 wirePullDown(lsHead,function(){setLyricsPopped(false)});
 
-// Allow pulling down from the top of the lyrics body when scrolled to the top
 (function(){
 var bodyStartY=null;
 lsBody.addEventListener("touchstart",function(e){
