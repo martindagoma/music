@@ -66,12 +66,11 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 
 .full-view{display:none;max-width:480px;margin:0 auto;padding:14px 18px 40px}
 #player.expanded .full-view{display:block;animation:fadein .25s ease both}
-.fv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 14px;cursor:pointer;touch-action:none}
-.fv-ctx{text-align:left;min-width:0;flex:1}
+.fv-top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0 14px;cursor:pointer;touch-action:none}
+.grab-pill{width:38px;height:4px;border-radius:999px;background:rgba(255,255,255,.28)}
+.fv-ctx{text-align:center;min-width:0}
 .fv-ctx-k{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#b8b8b8}
 .fv-ctx-v{font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fv-sync{background:rgba(255,255,255,.08);color:#b8b8b8;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0}
-.fv-sync.on{background:rgba(255,77,80,.22);color:#ff4d50;border-color:#ff4d50}
 
 .fv-cover{display:block;width:min(82vw,340px);aspect-ratio:1/1;object-fit:cover;margin:4px auto 16px;border-radius:12px;box-shadow:0 18px 45px rgba(0,0,0,.75);background:#1a1a1a}
 
@@ -99,13 +98,13 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .lc-box{max-height:280px;overflow-y:auto;padding-right:4px}
 .lline{padding:7px 4px;font-size:19px;font-weight:700;line-height:1.35;color:rgba(255,255,255,.92)}
 
-/* Full-Screen Lyrics Pop-Up */
+/* Full-Screen Lyrics Pop-Up (Pull down to close) */
 #lyricsSheet{display:none;position:fixed;inset:0;background:#3a1d1e;z-index:35;flex-direction:column}
 #lyricsSheet.on{display:flex;animation:popSheet .24s cubic-bezier(.2,.8,.2,1) both}
 @keyframes popSheet{from{opacity:0;transform:scale(.96) translateY(18px)}to{opacity:1;transform:none}}
-.ls-inner{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%;padding:14px 18px 20px}
-.ls-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12)}
-.ls-meta{flex:1;min-width:0;text-align:left}
+.ls-inner{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%;padding:12px 18px 20px}
+.ls-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer;touch-action:none}
+.ls-meta{width:100%;min-width:0;text-align:center}
 .ls-title{font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-artist{font-size:12px;color:rgba(255,255,255,.75)}
 .ls-body{flex:1;overflow-y:auto;padding:18px 2px 32px}
@@ -171,11 +170,11 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 
 <div class="full-view">
 <div id="fvTop" class="fv-top">
+<div class="grab-pill"></div>
 <div class="fv-ctx">
-<div class="fv-ctx-k">Playing from Album</div>
+<div class="fv-ctx-k">Playing from Album &bull; Pull down to close</div>
 <div class="fv-ctx-v">Sorry For The Weight (Deluxe)</div>
 </div>
-<button id="syncToggle" class="fv-sync on" type="button">Scroll: ON</button>
 </div>
 
 <img class="fv-cover" src="cover.jpg.jpg" alt="Sorry For The Weight cover">
@@ -225,12 +224,12 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 <!-- Full-Screen Lyrics Pop-Up -->
 <div id="lyricsSheet" aria-hidden="true">
 <div class="ls-inner">
-<div class="ls-head">
+<div id="lsHead" class="ls-head">
+<div class="grab-pill"></div>
 <div class="ls-meta">
 <div id="lsTitle" class="ls-title">Track Title</div>
-<div class="ls-artist">MATINDA</div>
+<div class="ls-artist">MATINDA &bull; Pull down to close</div>
 </div>
-<button id="lsSyncToggle" class="fv-sync on" type="button">Scroll: ON</button>
 </div>
 <div id="lsBody" class="ls-body"></div>
 <div class="ls-foot">
@@ -262,9 +261,9 @@ genre:"Hip-Hop / Christian Rap",
 copyright:"© 2026 NAviOr's Light Records / Zalim"
 };
 
-// [title, file name on GitHub, locked?, rapStartSec (seconds when you start rapping), plain lyrics string]
+// [title, file name on GitHub, locked?, plain lyrics string]
 var tracks=[
-["Family Ties","family ties.mp3",false,8.5,
+["Family Ties","family ties.mp3",false,
 "Yeah, the M-A-R-C-O, martinda marco\n"+
 "Can you wait for me, for us?\n"+
 "Even when we had mad issues that we had to fight about for days\n"+
@@ -317,7 +316,7 @@ var tracks=[
 "Worship yahusha, our religion"],
 
 
-["SFTW Freestyle","SFTW freestyle.mp3",false,2.1,
+["SFTW Freestyle","SFTW freestyle.mp3",false,
 "8 T2, when we was growing up men, I saw you through\n"+
 "Matinda now grown\n"+
 "He got that us in this thing\n"+
@@ -379,7 +378,7 @@ var tracks=[
 "Tk, it's my call, and I'm big 4-1\n"+
 "Like it's yandisha if he was maybin, Marcos mufana"],
 
-["Mama's Stove","Mama's stove.mp3",false,30.2,
+["Mama's Stove","Mama's stove.mp3",false,
 "(Intro & Ad-libs)\n"+
 "Constellations\n"+
 "The sun and the moon bows, Jesus born\n"+
@@ -433,7 +432,7 @@ var tracks=[
 "The rest of you men, now I decree\n"+
 "(Outro - \"Sorry for the wait...\")"],
 
-["Martinda 2","martinda 2.mp3",false,24.2,
+["Martinda 2","martinda 2.mp3",false,
 "(Intro & Spoken Ad-libs)\n"+
 "I'm the black king crowned by Yahusha\n"+
 "Abraham seed, the Jesus of beats, Marco blessed by Yahweh\n"+
@@ -491,7 +490,7 @@ var tracks=[
 "I'm never reaching my end\n"+
 "(Outro Verse & Ad-libs)"],
 
-["Martinda 3","Martinda 3.mp3",true,0,""]
+["Martinda 3","Martinda 3.mp3",true,""]
 ];
 
 function parseLyrics(raw){
@@ -500,19 +499,19 @@ return raw.split("\n").map(function(line){
 return line.replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/^\[\d+:\d+(?:\.\d+)?\]\s*/,"").trim();
 }).filter(Boolean);
 }
-var parsedLyrics=tracks.map(function(tr){return parseLyrics(tr[4])});
+var parsedLyrics=tracks.map(function(tr){return parseLyrics(tr[3])});
 
 var audio=new Audio(),cur=-1,pending=-1,delayT,seeking=false,list=document.getElementById("list"),toastT;
 var player=document.getElementById("player"),miniBar=document.getElementById("miniBar"),miniTitle=document.getElementById("miniTitle"),miniSub=document.getElementById("miniSub"),miniPlayBtn=document.getElementById("miniPlayBtn");
-var fvTop=document.getElementById("fvTop"),syncToggle=document.getElementById("syncToggle");
-var fvTitle=document.getElementById("fvTitle"),lcHead=document.getElementById("lcHead"),popLyricsBtn=document.getElementById("popLyricsBtn"),lcBox=document.getElementById("lcBox"),lcSub=document.getElementById("lcSub");
+var fvTop=document.getElementById("fvTop");
+var fvTitle=document.getElementById("fvTitle"),lcHead=document.getElementById("lcHead"),popLyricsBtn=document.getElementById("popLyricsBtn"),lcBox=document.getElementById("lcBox");
 var seek=document.getElementById("seek"),curTime=document.getElementById("curTime"),durTime=document.getElementById("durTime");
 var prevBtn=document.getElementById("prevBtn"),rewBtn=document.getElementById("rewBtn"),playBtn=document.getElementById("playBtn"),fwdBtn=document.getElementById("fwdBtn"),nextBtn=document.getElementById("nextBtn");
 
-var lyricsSheet=document.getElementById("lyricsSheet"),lsTitle=document.getElementById("lsTitle"),lsSyncToggle=document.getElementById("lsSyncToggle"),lsBody=document.getElementById("lsBody");
+var lyricsSheet=document.getElementById("lyricsSheet"),lsHead=document.getElementById("lsHead"),lsTitle=document.getElementById("lsTitle"),lsBody=document.getElementById("lsBody");
 var lsSeek=document.getElementById("lsSeek"),lsCurTime=document.getElementById("lsCurTime"),lsDurTime=document.getElementById("lsDurTime"),lsRewBtn=document.getElementById("lsRewBtn"),lsPlayBtn=document.getElementById("lsPlayBtn"),lsFwdBtn=document.getElementById("lsFwdBtn");
 
-var expanded=false,lyricsPopped=false,syncEnabled=true,renderedTrack=-1,touchStartY=null,userPauseUntil=0,suppressPopstate=false;
+var expanded=false,lyricsPopped=false,renderedTrack=-1,touchStartY=null;
 
 function url(f){return encodeURIComponent(f)}
 function fmt(s){
@@ -603,8 +602,6 @@ navigator.mediaSession.setActionHandler("nexttrack",hasNext()?function(){nextBtn
 navigator.mediaSession.setActionHandler("seekto",function(details){
 if(details&&typeof details.seekTime==="number"&&isFinite(audio.duration)){
 audio.currentTime=Math.min(audio.duration,Math.max(0,details.seekTime));
-userPauseUntil=0;
-syncLyricsScroll(true);
 }
 });
 }catch(e){}
@@ -619,12 +616,6 @@ return div;
 
 function renderLyricsBox(){
 var idx=(pending!==-1)?pending:cur;
-[syncToggle,lsSyncToggle].forEach(function(btn){
-btn.classList.toggle("on",syncEnabled);
-btn.textContent=syncEnabled?"Scroll: ON":"Scroll: OFF";
-});
-lcSub.textContent=syncEnabled?"Auto-scroll on • Tap to expand":"Auto-scroll off • Tap to expand";
-
 if(idx!==-1&&idx!==renderedTrack){
 renderedTrack=idx;
 lcBox.innerHTML="";
@@ -636,18 +627,7 @@ lsBody.appendChild(makeLyricEl(text));
 lcBox.scrollTop=0;
 lsBody.scrollTop=0;
 }
-if(syncEnabled){
-syncLyricsScroll(true);
 }
-}
-
-function pauseAutoScrollBriefly(){
-userPauseUntil=Date.now()+2500;
-}
-[lcBox,lsBody].forEach(function(box){
-box.addEventListener("touchstart",pauseAutoScrollBriefly,{passive:true});
-box.addEventListener("wheel",pauseAutoScrollBriefly,{passive:true});
-});
 
 function applyExpandedUI(val){
 expanded=val;
@@ -693,7 +673,6 @@ window.scrollTo(0,0);
 }
 
 window.addEventListener("popstate",function(){
-if(suppressPopstate){suppressPopstate=false;return}
 if(lyricsPopped){
 applyLyricsPoppedUI(false);
 return;
@@ -710,6 +689,19 @@ if(e.key==="Escape"){
 returnToMainPage();
 }
 });
+
+function wirePullDown(el,onPullDown){
+var startY=null;
+el.addEventListener("touchstart",function(e){
+if(e.touches.length===1)startY=e.touches[0].clientY;
+},{passive:true});
+el.addEventListener("touchend",function(e){
+if(startY===null||!e.changedTouches.length)return;
+var dy=e.changedTouches[0].clientY-startY;
+startY=null;
+if(dy>35)onPullDown();
+},{passive:true});
+}
 
 miniBar.onclick=function(e){
 if(e.target===miniPlayBtn)return;
@@ -728,23 +720,26 @@ touchStartY=null;
 if(dy<-30)setExpanded(true);
 },{passive:true});
 
-fvTop.addEventListener("touchstart",function(e){
-if(e.touches.length===1)touchStartY=e.touches[0].clientY;
-},{passive:true});
-fvTop.addEventListener("touchend",function(e){
-if(touchStartY===null||!e.changedTouches.length)return;
-var dy=e.changedTouches[0].clientY-touchStartY;
-touchStartY=null;
-if(dy>35)setExpanded(false);
-},{passive:true});
+wirePullDown(fvTop,function(){setExpanded(false)});
+wirePullDown(lsHead,function(){setLyricsPopped(false)});
 
-function flipSync(){
-syncEnabled=!syncEnabled;
-userPauseUntil=0;
-renderLyricsBox();
+// Allow pulling down from the top of the lyrics body when scrolled to the top
+(function(){
+var bodyStartY=null;
+lsBody.addEventListener("touchstart",function(e){
+if(e.touches.length===1&&lsBody.scrollTop<=0){
+bodyStartY=e.touches[0].clientY;
+}else{
+bodyStartY=null;
 }
-syncToggle.onclick=flipSync;
-lsSyncToggle.onclick=flipSync;
+},{passive:true});
+lsBody.addEventListener("touchend",function(e){
+if(bodyStartY===null||!e.changedTouches.length)return;
+var dy=e.changedTouches[0].clientY-bodyStartY;
+bodyStartY=null;
+if(lsBody.scrollTop<=0&&dy>60)setLyricsPopped(false);
+},{passive:true});
+})();
 
 lcHead.onclick=function(){setLyricsPopped(true)};
 popLyricsBtn.onclick=function(e){e.stopPropagation();setLyricsPopped(true)};
@@ -790,7 +785,6 @@ return;
 }
 clearTimeout(delayT);
 pending=-1;
-userPauseUntil=0;
 if(i===cur){
 if(audio.paused){go()}else{audio.pause()}
 }else if(i===0){
@@ -807,42 +801,12 @@ pending=-1;
 cur=0;
 go();
 paint();
-syncLyricsScroll(true);
 },2000);
 }else{
 cur=i;audio.src=url(tracks[i][1]);go();
 }
 paint();
 }
-
-function syncLyricsScroll(immediate){
-var idx=(pending!==-1)?pending:cur;
-if(!syncEnabled||idx===-1)return;
-if(!immediate&&Date.now()<userPauseUntil)return;
-
-var rapStart=Math.max(0,Number(tracks[idx][3])||0);
-var ratio=0;
-if(cur===idx&&isFinite(audio.duration)&&audio.duration>rapStart){
-if(audio.currentTime<=rapStart){
-ratio=0;
-}else{
-ratio=Math.min(1,Math.max(0,(audio.currentTime-rapStart)/(audio.duration-rapStart)));
-}
-}
-[lcBox,lsBody].forEach(function(box){
-var maxScroll=box.scrollHeight-box.clientHeight;
-if(maxScroll<=0)return;
-var target=ratio*maxScroll;
-box.scrollTop=target;
-});
-}
-
-(function smoothScrollLoop(){
-if(!audio.paused&&syncEnabled&&(expanded||lyricsPopped)){
-syncLyricsScroll(false);
-}
-requestAnimationFrame(smoothScrollLoop);
-})();
 
 function playCurrent(){
 var idx=(pending!==-1)?pending:cur;
@@ -861,8 +825,6 @@ for(var i=cur+1;i<tracks.length;i++){if(!tracks[i][2]){toggle(i);return}}
 function stepBy(delta){
 if(cur===-1||!isFinite(audio.duration))return;
 audio.currentTime=Math.min(audio.duration,Math.max(0,audio.currentTime+delta));
-userPauseUntil=0;
-syncLyricsScroll(true);
 }
 rewBtn.onclick=function(){stepBy(-10)};
 fwdBtn.onclick=function(){stepBy(10)};
@@ -883,8 +845,6 @@ lsSeek.value=el.value;
 el.onchange=function(){
 if(isFinite(audio.duration)){
 audio.currentTime=(el.value/100)*audio.duration;
-userPauseUntil=0;
-syncLyricsScroll(true);
 }
 seeking=false;
 };
@@ -897,7 +857,6 @@ var d=fmt(audio.duration);
 durTime.textContent=d;
 lsDurTime.textContent=d;
 if(!seeking){seek.value=0;lsSeek.value=0}
-syncLyricsScroll(true);
 };
 audio.ontimeupdate=function(){
 if(!seeking&&isFinite(audio.duration)&&audio.duration>0){
