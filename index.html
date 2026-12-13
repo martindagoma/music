@@ -67,8 +67,7 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .full-view{display:none;max-width:480px;margin:0 auto;padding:14px 18px 40px}
 #player.expanded .full-view{display:block;animation:fadein .25s ease both}
 .fv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 14px;cursor:pointer;touch-action:none}
-.fv-down{background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer;flex-shrink:0}
-.fv-ctx{text-align:center;min-width:0;flex:1}
+.fv-ctx{text-align:left;min-width:0;flex:1}
 .fv-ctx-k{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#b8b8b8}
 .fv-ctx-v{font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fv-sync{background:rgba(255,255,255,.08);color:#b8b8b8;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0}
@@ -172,7 +171,6 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 
 <div class="full-view">
 <div id="fvTop" class="fv-top">
-<button id="closeFullBtn" class="fv-down" type="button" aria-label="Minimize player">&#8964;</button>
 <div class="fv-ctx">
 <div class="fv-ctx-k">Playing from Album</div>
 <div class="fv-ctx-v">Sorry For The Weight (Deluxe)</div>
@@ -506,7 +504,7 @@ var parsedLyrics=tracks.map(function(tr){return parseLyrics(tr[4])});
 
 var audio=new Audio(),cur=-1,pending=-1,delayT,seeking=false,list=document.getElementById("list"),toastT;
 var player=document.getElementById("player"),miniBar=document.getElementById("miniBar"),miniTitle=document.getElementById("miniTitle"),miniSub=document.getElementById("miniSub"),miniPlayBtn=document.getElementById("miniPlayBtn");
-var fvTop=document.getElementById("fvTop"),closeFullBtn=document.getElementById("closeFullBtn"),syncToggle=document.getElementById("syncToggle");
+var fvTop=document.getElementById("fvTop"),syncToggle=document.getElementById("syncToggle");
 var fvTitle=document.getElementById("fvTitle"),lcHead=document.getElementById("lcHead"),popLyricsBtn=document.getElementById("popLyricsBtn"),lcBox=document.getElementById("lcBox"),lcSub=document.getElementById("lcSub");
 var seek=document.getElementById("seek"),curTime=document.getElementById("curTime"),durTime=document.getElementById("durTime");
 var prevBtn=document.getElementById("prevBtn"),rewBtn=document.getElementById("rewBtn"),playBtn=document.getElementById("playBtn"),fwdBtn=document.getElementById("fwdBtn"),nextBtn=document.getElementById("nextBtn");
@@ -514,7 +512,7 @@ var prevBtn=document.getElementById("prevBtn"),rewBtn=document.getElementById("r
 var lyricsSheet=document.getElementById("lyricsSheet"),lsTitle=document.getElementById("lsTitle"),lsSyncToggle=document.getElementById("lsSyncToggle"),lsBody=document.getElementById("lsBody");
 var lsSeek=document.getElementById("lsSeek"),lsCurTime=document.getElementById("lsCurTime"),lsDurTime=document.getElementById("lsDurTime"),lsRewBtn=document.getElementById("lsRewBtn"),lsPlayBtn=document.getElementById("lsPlayBtn"),lsFwdBtn=document.getElementById("lsFwdBtn");
 
-var expanded=false,lyricsPopped=false,syncEnabled=true,renderedTrack=-1,touchStartY=null,userPauseUntil=0;
+var expanded=false,lyricsPopped=false,syncEnabled=true,renderedTrack=-1,touchStartY=null,userPauseUntil=0,suppressPopstate=false;
 
 function url(f){return encodeURIComponent(f)}
 function fmt(s){
@@ -651,7 +649,7 @@ box.addEventListener("touchstart",pauseAutoScrollBriefly,{passive:true});
 box.addEventListener("wheel",pauseAutoScrollBriefly,{passive:true});
 });
 
-function setExpanded(val){
+function applyExpandedUI(val){
 expanded=val;
 player.classList.toggle("expanded",expanded);
 document.body.style.overflow=(expanded||lyricsPopped)?"hidden":"";
@@ -661,7 +659,7 @@ renderLyricsBox();
 }
 }
 
-function setLyricsPopped(val){
+function applyLyricsPoppedUI(val){
 lyricsPopped=val;
 lyricsSheet.classList.toggle("on",lyricsPopped);
 lyricsSheet.setAttribute("aria-hidden",lyricsPopped?"false":"true");
@@ -671,14 +669,41 @@ renderLyricsBox();
 }
 }
 
+function setExpanded(val){
+if(val&&!expanded){
+try{history.pushState({marcoView:"player"},"","#player")}catch(e){}
+}
+applyExpandedUI(val);
+}
+
+function setLyricsPopped(val){
+if(val&&!lyricsPopped){
+try{history.pushState({marcoView:"lyrics"},"","#lyrics")}catch(e){}
+}
+applyLyricsPoppedUI(val);
+}
+
 function returnToMainPage(){
 var splash=document.getElementById("splash");
 if(splash){splash.classList.remove("on","fill")}
 document.getElementById("main").classList.add("on");
-setLyricsPopped(false);
-setExpanded(false);
+applyLyricsPoppedUI(false);
+applyExpandedUI(false);
 window.scrollTo(0,0);
 }
+
+window.addEventListener("popstate",function(){
+if(suppressPopstate){suppressPopstate=false;return}
+if(lyricsPopped){
+applyLyricsPoppedUI(false);
+return;
+}
+if(expanded){
+applyExpandedUI(false);
+return;
+}
+returnToMainPage();
+});
 
 document.addEventListener("keydown",function(e){
 if(e.key==="Escape"){
@@ -703,7 +728,6 @@ touchStartY=null;
 if(dy<-30)setExpanded(true);
 },{passive:true});
 
-closeFullBtn.onclick=function(){setExpanded(false)};
 fvTop.addEventListener("touchstart",function(e){
 if(e.touches.length===1)touchStartY=e.touches[0].clientY;
 },{passive:true});
@@ -749,8 +773,8 @@ prevBtn.disabled=!hasPrev();
 nextBtn.disabled=!hasNext();
 if(expanded||lyricsPopped)renderLyricsBox();
 }else{
-setLyricsPopped(false);
-setExpanded(false);
+applyLyricsPoppedUI(false);
+applyExpandedUI(false);
 player.classList.remove("on");
 }
 }
@@ -809,11 +833,7 @@ ratio=Math.min(1,Math.max(0,(audio.currentTime-rapStart)/(audio.duration-rapStar
 var maxScroll=box.scrollHeight-box.clientHeight;
 if(maxScroll<=0)return;
 var target=ratio*maxScroll;
-if(immediate||audio.currentTime<=rapStart){
 box.scrollTop=target;
-}else{
-box.scrollTop+=(target-box.scrollTop)*0.08;
-}
 });
 }
 
