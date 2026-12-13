@@ -27,10 +27,6 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .sub{font-size:.36em;font-weight:500;color:#d0d0d0;margin-top:.5em;letter-spacing:.3px}
 .cursor{display:inline-block;width:.07em;height:.9em;background:#f5f5f5;margin-left:4px;vertical-align:-.08em;animation:blink .7s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.dots span{opacity:.15;animation:dot 1.1s 1 both}
-.dots span:nth-child(2){animation-delay:.22s}
-.dots span:nth-child(3){animation-delay:.44s}
-@keyframes dot{0%,80%,100%{opacity:.15}40%{opacity:1}}
 .flash{animation:flash .6s ease}
 @keyframes flash{0%{transform:scale(1.25);filter:brightness(2)}100%{transform:scale(1);filter:none}}
 
@@ -103,7 +99,7 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .lc-right{display:flex;align-items:center;gap:8px}
 .lc-sub{font-size:11px;color:rgba(255,255,255,.72)}
 .lc-pop-btn{background:rgba(0,0,0,.32);color:#fff;border:0;border-radius:999px;width:30px;height:30px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.lc-box{max-height:280px;overflow-y:auto;padding-right:4px}
+.lc-box{max-height:280px;overflow-y:auto;padding-right:4px;scroll-behavior:smooth}
 .lline{padding:7px 4px;font-size:19px;font-weight:700;line-height:1.35;color:rgba(255,255,255,.45);transition:color .2s ease}
 .lc-box.synced .lline{cursor:pointer}
 .lc-box.synced .lline:hover{color:rgba(255,255,255,.8)}
@@ -120,7 +116,7 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 .ls-meta{flex:1;min-width:0;text-align:center}
 .ls-title{font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-artist{font-size:12px;color:rgba(255,255,255,.75)}
-.ls-body{flex:1;overflow-y:auto;padding:18px 2px 32px}
+.ls-body{flex:1;overflow-y:auto;padding:18px 2px 32px;scroll-behavior:smooth}
 .ls-body .lline{font-size:23px;line-height:1.38;padding:9px 4px}
 .ls-body.synced .lline{cursor:pointer}
 .ls-body.synced .lline:hover{color:rgba(255,255,255,.82)}
@@ -143,7 +139,8 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 #toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (prefers-reduced-motion:reduce){
-.cursor,.dots span,#splash.fill .wrap{animation:none}
+.cursor,#splash.fill .wrap{animation:none}
+.lc-box,.ls-body{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -153,7 +150,7 @@ body{background:#0b0b0b;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe
 <div class="wrap">
 <div class="ghost">Sorry<br>for the weight<div class="sub">Second year anniversary edition</div></div>
 <div class="live">
-<div id="l1"><span id="t1"></span><span id="dots" class="dots" style="display:none"><span>.</span><span>.</span><span>.</span></span><span id="c1" class="cursor"></span></div>
+<div id="l1"><span id="t1"></span><span id="c1" class="cursor"></span></div>
 <div id="l2"><span id="t2"></span><span id="c2" class="cursor" style="display:none"></span></div>
 <div id="l3" class="sub"><span id="t3"></span></div>
 </div>
@@ -281,247 +278,245 @@ genre:"Hip-Hop / Christian Rap",
 copyright:"© 2026 NAviOr's Light Records / Zalim"
 };
 
-// [title, file name on GitHub, locked?, LRC lyrics string]
+// [title, file name on GitHub, locked?, plain lyrics string (one line per \n)]
 var tracks=[
 ["Family Ties","family ties.mp3",false,
-"[00:08.50]Yeah, the M-A-R-C-O, martinda marco\n"+
-"[00:14.20]Can you wait for me, for us?\n"+
-"[00:16.00]Even when we had mad issues that we had to fight about for days\n"+
-"[00:19.00]But look at us, we still adjust\n"+
-"[00:20.80]Sickening fights, the family feuds resolved in fasts still\n"+
-"[00:23.20]Family meals at home with a cook we trust—it’s supper for rice in China\n"+
-"[00:26.00]Harmony for us is now being restored by films\n"+
-"[00:28.30]Episodes of mpali and the Super League in the sitting room\n"+
-"[00:30.80]I sing talleman and shekainah—all the diamond and gold don’t mean nothing\n"+
-"[00:33.20]Drive us your way in a Toyota j rav 4, model something\n"+
-"[00:35.50]With ba Sophie, if they hate, so be it\n"+
-"[00:37.80]We overcome our oppressors\n"+
-"[00:39.40]With mirri and Goma marky and theresah, we all happy like it pleased us\n"+
-"[00:43.20]Forget the pain, like Jonathan did—they admire, I'm David\n"+
-"[00:46.20]And these psalms and prayers to the Father\n"+
-"[00:48.20]All hail Jesus the King, seated on the throne with me and psalm\n"+
-"[00:51.20]And my spiritual dad, pastor Jeremiah\n"+
-"[00:53.20]This is mgk and baby Rexha and ambassador—we home, a place where we belong\n"+
-"[00:57.20]With likili crosses on our backs, we wearing Chrome\n"+
-"[01:00.00]iPhone, they Siri\n"+
-"[01:01.60]Intali life span, yesu, we roam the earth\n"+
-"[01:04.20]End the struggles—answers in my poems/palms\n"+
-"[01:06.80]Read yours, a hustle information relay, and passing the baton\n"+
-"[01:09.80]Jesus Christ’s blood covereth us like a humongous dome\n"+
-"[01:12.60]Protecting the Gomes from storms, doing stunts like Tom Cruise\n"+
-"[01:15.50]This grants us warmth ’cause the sun, yahusha hamachiac, is infused\n"+
-"[01:18.50]Despite the raging feuds this fam faces\n"+
-"[01:20.50]May we trample like the son of eve to many millions\n"+
-"[01:23.20]My sense senses—may we reach hearts as you sync my sentences\n"+
-"[01:26.20]This too is mirriam, you in exodus 2\n"+
-"[01:28.60]To tem dodos, this one’s for you, my lil bro who’s hardcore\n"+
-"[01:31.50]This for tidah, my sis small\n"+
-"[01:33.20]This to Patrick, my big bro—we do it more than three times\n"+
-"[01:36.00]We greater than a hat-trick what we score\n"+
-"[01:38.10]And like the other people, God’s lines engraved in my craftings\n"+
-"[01:41.20]But they not like us—they drake, we run, they track my movements\n"+
-"[01:44.40]Me and Mathew, Aunti Betty, I'm tuning\n"+
-"[01:47.00]Uncle Philip, Ba Paul, to Lida, and bana tom\n"+
-"[01:50.20](Benatom)\n"+
-"[02:03.50]Reach the height, yandisha\n"+
-"[02:05.80]Tears in my eyes, ya ndisha\n"+
-"[02:07.80]Love in Greek, agape, that Yahweh had shown to the world\n"+
-"[02:11.20]Apafye yanfisha in places higher than men's dimensions\n"+
-"[02:15.00]The fourth realm, the soulish princes\n"+
-"[02:17.40]With my people we win, it’s a sensation\n"+
-"[02:20.00]Portraits with my words, I’m preaching words of my heart\n"+
-"[02:23.50]Bright stars in the dark like my skin, the moon beaming\n"+
-"[02:26.80]Fought demons every day in Jesus’ name\n"+
-"[02:29.20]Crying with you, as soon confinement reaching\n"+
-"[02:32.00]Worship yahusha, our religion"],
+"Yeah, the M-A-R-C-O, martinda marco\n"+
+"Can you wait for me, for us?\n"+
+"Even when we had mad issues that we had to fight about for days\n"+
+"But look at us, we still adjust\n"+
+"Sickening fights, the family feuds resolved in fasts still\n"+
+"Family meals at home with a cook we trust—it’s supper for rice in China\n"+
+"Harmony for us is now being restored by films\n"+
+"Episodes of mpali and the Super League in the sitting room\n"+
+"I sing talleman and shekainah—all the diamond and gold don’t mean nothing\n"+
+"Drive us your way in a Toyota j rav 4, model something\n"+
+"With ba Sophie, if they hate, so be it\n"+
+"We overcome our oppressors\n"+
+"With mirri and Goma marky and theresah, we all happy like it pleased us\n"+
+"Forget the pain, like Jonathan did—they admire, I'm David\n"+
+"And these psalms and prayers to the Father\n"+
+"All hail Jesus the King, seated on the throne with me and psalm\n"+
+"And my spiritual dad, pastor Jeremiah\n"+
+"This is mgk and baby Rexha and ambassador—we home, a place where we belong\n"+
+"With likili crosses on our backs, we wearing Chrome\n"+
+"iPhone, they Siri\n"+
+"Intali life span, yesu, we roam the earth\n"+
+"End the struggles—answers in my poems/palms\n"+
+"Read yours, a hustle information relay, and passing the baton\n"+
+"Jesus Christ’s blood covereth us like a humongous dome\n"+
+"Protecting the Gomes from storms, doing stunts like Tom Cruise\n"+
+"This grants us warmth ’cause the sun, yahusha hamachiac, is infused\n"+
+"Despite the raging feuds this fam faces\n"+
+"May we trample like the son of eve to many millions\n"+
+"My sense senses—may we reach hearts as you sync my sentences\n"+
+"This too is mirriam, you in exodus 2\n"+
+"To tem dodos, this one’s for you, my lil bro who’s hardcore\n"+
+"This for tidah, my sis small\n"+
+"This to Patrick, my big bro—we do it more than three times\n"+
+"We greater than a hat-trick what we score\n"+
+"And like the other people, God’s lines engraved in my craftings\n"+
+"But they not like us—they drake, we run, they track my movements\n"+
+"Me and Mathew, Aunti Betty, I'm tuning\n"+
+"Uncle Philip, Ba Paul, to Lida, and bana tom\n"+
+"(Benatom)\n"+
+"Reach the height, yandisha\n"+
+"Tears in my eyes, ya ndisha\n"+
+"Love in Greek, agape, that Yahweh had shown to the world\n"+
+"Apafye yanfisha in places higher than men's dimensions\n"+
+"The fourth realm, the soulish princes\n"+
+"With my people we win, it’s a sensation\n"+
+"Portraits with my words, I’m preaching words of my heart\n"+
+"Bright stars in the dark like my skin, the moon beaming\n"+
+"Fought demons every day in Jesus’ name\n"+
+"Crying with you, as soon confinement reaching\n"+
+"Worship yahusha, our religion"],
 
 
 ["SFTW Freestyle","SFTW freestyle.mp3",false,
-"[00:02.10]8 T2, when we was growing up men, I saw you through\n"+
-"[00:07.80]Matinda now grown\n"+
-"[00:09.50]He got that us in this thing\n"+
-"[00:12.50]I ain't even rapping properly\n"+
-"[00:14.80]I just said I would be mad in this thing\n"+
-"[00:19.00]I like Jay z and Nas be like, \"Let this thing breathe\"\n"+
-"[00:24.20]Marco making it breathe\n"+
-"[00:42.50]Yeah, the M-A-R-C-O\n"+
-"[00:46.20]Crown of grace, signalring, grown of age\n"+
-"[00:49.00]No more phases like we stopped playing Nasty C\n"+
-"[00:52.10]Kiss the ring, with night kisses the Judas in Eve\n"+
-"[00:55.00]Barriers in Peru, the walls of Jericho crumbling too\n"+
-"[00:58.20]We made men from Jesus' tools\n"+
-"[01:00.20]The parables plus teachings that he tutored\n"+
-"[01:02.50]The disciples were students in tune\n"+
-"[01:04.80]Peter the rock, Simon from school\n"+
-"[01:07.00]CBU with a CPU, used OpenAI ChatGPT-3\n"+
-"[01:10.50]The greatest of moves, said \"Si\"\n"+
-"[01:12.50]As we wrote the same answers like Marco had the Sharingan in the Chunin Exam\n"+
-"[01:16.80]And my nigga Jasper Jedi, ’cause he be slicing the moons\n"+
-"[01:20.20]This shit like Star Wars inner fights of a young nigga on shrooms\n"+
-"[01:24.00]The greatest of men, we the same kind\n"+
-"[01:26.20]I mean stars shine, but the sun is me\n"+
-"[01:28.50]’Cause Jesus why I still standing\n"+
-"[01:30.60]Understanding my moves is like studying the Spirit\n"+
-"[01:33.20]The Ruach, Him, the breath infused that lifteth thy as soon as He consumes\n"+
-"[01:37.50]Like a bomb, Obama, I—\n"+
-"[01:39.40]But the Christian rap side\n"+
-"[01:41.00]Rapture the prize, I surpass all my foes, I'm above five\n"+
-"[01:44.50]Thus we know I'm a real Kopala belt boy with no Kopala swag—that's junkie\n"+
-"[01:48.80]This is why white men call niggas monkey\n"+
-"[01:51.80]The white rule regime with an exception of me\n"+
-"[01:54.50]O.J. I be if O.J. was Christian\n"+
-"[01:57.00]Jay-Z of this rap if Jay-Z was Christian\n"+
-"[01:59.50]Nas of this rap, Nas to be Christian, Jay-Z too\n"+
-"[02:03.20]God can save anybody, even Diddy, unless he the Antichrist\n"+
-"[02:06.80]The Book of Revelation says that nigga will burn alive\n"+
-"[02:10.00]Plus his prophet, his image—I'm tripping, nah I'm not\n"+
-"[02:13.80]Judgment Day coming soon this side\n"+
-"[02:16.50]Men will be judged unless you niggas is on Christ's side\n"+
-"[02:19.80]The wise virgins, the ones whose oil is burning\n"+
-"[02:22.40]’Cause Jesus Christ is present in you, you safe and renewed\n"+
-"[02:25.60]’Cause unless you set the bar standard\n"+
-"[02:27.80]Only full-fill people drink your wine, it's true\n"+
-"[02:30.60]To do is better than movie\n"+
-"[02:32.20]Reading about the watches of the Master\n"+
-"[02:34.20]Sorry for the weight to the sheep I pastor\n"+
-"[02:36.80]I am a key, not what the coca leaf had turned to be\n"+
-"[02:40.00]Shun closing one eye if Martinda is a twin\n"+
-"[02:43.00]And within thee, the Holy King resides in his being\n"+
-"[02:46.20]And beaming/being main, I be a star\n"+
-"[02:48.50]I shine bright like I is yeshua hamachiac\n"+
-"[02:51.50]And I'ma react if you know not the truth and the life\n"+
-"[02:54.50]And the Lord of the tides, on a primal cut\n"+
-"[02:57.20]For men if ignorance is bliss\n"+
-"[02:59.50]So watch me react and bite ignorant men like piranhas\n"+
-"[03:03.20]And I pray as you all knees/oneil Nswana\n"+
-"[03:06.50]Jesus is with us, so is my bro Emmanuel nsegemana\n"+
-"[03:10.00]Tk, it's my call, and I'm big 4-1\n"+
-"[03:13.20]Like it's yandisha if he was maybin, Marcos mufana"],
+"8 T2, when we was growing up men, I saw you through\n"+
+"Matinda now grown\n"+
+"He got that us in this thing\n"+
+"I ain't even rapping properly\n"+
+"I just said I would be mad in this thing\n"+
+"I like Jay z and Nas be like, \"Let this thing breathe\"\n"+
+"Marco making it breathe\n"+
+"Yeah, the M-A-R-C-O\n"+
+"Crown of grace, signalring, grown of age\n"+
+"No more phases like we stopped playing Nasty C\n"+
+"Kiss the ring, with night kisses the Judas in Eve\n"+
+"Barriers in Peru, the walls of Jericho crumbling too\n"+
+"We made men from Jesus' tools\n"+
+"The parables plus teachings that he tutored\n"+
+"The disciples were students in tune\n"+
+"Peter the rock, Simon from school\n"+
+"CBU with a CPU, used OpenAI ChatGPT-3\n"+
+"The greatest of moves, said \"Si\"\n"+
+"As we wrote the same answers like Marco had the Sharingan in the Chunin Exam\n"+
+"And my nigga Jasper Jedi, ’cause he be slicing the moons\n"+
+"This shit like Star Wars inner fights of a young nigga on shrooms\n"+
+"The greatest of men, we the same kind\n"+
+"I mean stars shine, but the sun is me\n"+
+"’Cause Jesus why I still standing\n"+
+"Understanding my moves is like studying the Spirit\n"+
+"The Ruach, Him, the breath infused that lifteth thy as soon as He consumes\n"+
+"Like a bomb, Obama, I—\n"+
+"But the Christian rap side\n"+
+"Rapture the prize, I surpass all my foes, I'm above five\n"+
+"Thus we know I'm a real Kopala belt boy with no Kopala swag—that's junkie\n"+
+"This is why white men call niggas monkey\n"+
+"The white rule regime with an exception of me\n"+
+"O.J. I be if O.J. was Christian\n"+
+"Jay-Z of this rap if Jay-Z was Christian\n"+
+"Nas of this rap, Nas to be Christian, Jay-Z too\n"+
+"God can save anybody, even Diddy, unless he the Antichrist\n"+
+"The Book of Revelation says that nigga will burn alive\n"+
+"Plus his prophet, his image—I'm tripping, nah I'm not\n"+
+"Judgment Day coming soon this side\n"+
+"Men will be judged unless you niggas is on Christ's side\n"+
+"The wise virgins, the ones whose oil is burning\n"+
+"’Cause Jesus Christ is present in you, you safe and renewed\n"+
+"’Cause unless you set the bar standard\n"+
+"Only full-fill people drink your wine, it's true\n"+
+"To do is better than movie\n"+
+"Reading about the watches of the Master\n"+
+"Sorry for the weight to the sheep I pastor\n"+
+"I am a key, not what the coca leaf had turned to be\n"+
+"Shun closing one eye if Martinda is a twin\n"+
+"And within thee, the Holy King resides in his being\n"+
+"And beaming/being main, I be a star\n"+
+"I shine bright like I is yeshua hamachiac\n"+
+"And I'ma react if you know not the truth and the life\n"+
+"And the Lord of the tides, on a primal cut\n"+
+"For men if ignorance is bliss\n"+
+"So watch me react and bite ignorant men like piranhas\n"+
+"And I pray as you all knees/oneil Nswana\n"+
+"Jesus is with us, so is my bro Emmanuel nsegemana\n"+
+"Tk, it's my call, and I'm big 4-1\n"+
+"Like it's yandisha if he was maybin, Marcos mufana"],
 
 ["Mama's Stove","Mama's stove.mp3",false,
-"[00:00.00](Intro & Ad-libs)\n"+
-"[00:30.20]Constellations\n"+
-"[00:31.50]The sun and the moon bows, Jesus born\n"+
-"[00:33.80]Revelation 12's man child\n"+
-"[00:35.80]The creatures of sea where darkness sits above and resides\n"+
-"[00:39.20]Light he be and he shines\n"+
-"[00:41.20]The lamb worthy to break crowds, we agile\n"+
-"[00:43.50]Bone of my bone, flesh thou\n"+
-"[00:45.20]This thing is deep even though fragile\n"+
-"[00:47.50]Snakes of the same kind\n"+
-"[00:49.00]That's why they proud of their own breed, eggs laid\n"+
-"[00:51.50]Eve laid, Seth born to mankind\n"+
-"[00:53.50]He bled, we bleed\n"+
-"[00:54.80]Left loud, high vocals\n"+
-"[00:56.80]The THC left valve\n"+
-"[00:58.50]And Matinda, a descendant of Abraham, vows\n"+
-"[01:01.20]Descendant of Noah, Methuselah, son to Enoch\n"+
-"[01:03.80]Revelation 13, men with ten crowns\n"+
-"[01:06.20]Highest world power, only for an hour our God frowns\n"+
-"[01:09.20]The God of spirits\n"+
-"[01:10.50]The God who dwells in unapproachable light\n"+
-"[01:12.80]Rainbow beaming\n"+
-"[01:13.80]The God who sent his son to die and raise, the God who I preach of\n"+
-"[01:16.80]The God whose son went through hell blazing\n"+
-"[01:19.00]Jesus the Christ, the king of creatures\n"+
-"[01:21.50](Interlude & Spoken Ad-libs)\n"+
-"[01:51.50]Matinda Goma\n"+
-"[01:52.80]Child of Zingi Goma\n"+
-"[01:54.00]Child of Mwazi Goma\n"+
-"[01:55.50]Child of Pamela Goma\n"+
-"[01:56.80]Child of Yahusha\n"+
-"[01:58.20]Yes, the Lord of Lords, I sure\n"+
-"[02:00.20]The synchronization\n"+
-"[02:01.80]Our blood pure\n"+
-"[02:03.20]With business minds we made finances lured\n"+
-"[02:05.80]The Feast of Tabernacles\n"+
-"[02:07.50]Like luaus\n"+
-"[02:08.50]Except Jesus, cause Christmas in view now\n"+
-"[02:11.00]The reset is us, aiming the height with you now\n"+
-"[02:13.80]Mwibala yandi lobe\n"+
-"[02:15.50]Tulamwina pachilichonse\n"+
-"[02:17.20]Titenga vonse\n"+
-"[02:18.80]Two Lozis, Mubita\n"+
-"[02:20.80]And Simunji\n"+
-"[02:21.80]Tibonge, that's Tumbuka for thank you\n"+
-"[02:23.80]How we bonded\n"+
-"[02:24.80]We family like Joseph and Esau\n"+
-"[02:26.80]Zambia, the highest land this side\n"+
-"[02:28.80]I'm the God MC seated on my throne, slap and mark two\n"+
-"[02:32.00]Chef and Tim, nah God bless Tim\n"+
-"[02:34.20]The rest of you men, now I decree\n"+
-"[02:37.20](Outro - \"Sorry for the wait...\")"],
+"(Intro & Ad-libs)\n"+
+"Constellations\n"+
+"The sun and the moon bows, Jesus born\n"+
+"Revelation 12's man child\n"+
+"The creatures of sea where darkness sits above and resides\n"+
+"Light he be and he shines\n"+
+"The lamb worthy to break crowds, we agile\n"+
+"Bone of my bone, flesh thou\n"+
+"This thing is deep even though fragile\n"+
+"Snakes of the same kind\n"+
+"That's why they proud of their own breed, eggs laid\n"+
+"Eve laid, Seth born to mankind\n"+
+"He bled, we bleed\n"+
+"Left loud, high vocals\n"+
+"The THC left valve\n"+
+"And Matinda, a descendant of Abraham, vows\n"+
+"Descendant of Noah, Methuselah, son to Enoch\n"+
+"Revelation 13, men with ten crowns\n"+
+"Highest world power, only for an hour our God frowns\n"+
+"The God of spirits\n"+
+"The God who dwells in unapproachable light\n"+
+"Rainbow beaming\n"+
+"The God who sent his son to die and raise, the God who I preach of\n"+
+"The God whose son went through hell blazing\n"+
+"Jesus the Christ, the king of creatures\n"+
+"(Interlude & Spoken Ad-libs)\n"+
+"Matinda Goma\n"+
+"Child of Zingi Goma\n"+
+"Child of Mwazi Goma\n"+
+"Child of Pamela Goma\n"+
+"Child of Yahusha\n"+
+"Yes, the Lord of Lords, I sure\n"+
+"The synchronization\n"+
+"Our blood pure\n"+
+"With business minds we made finances lured\n"+
+"The Feast of Tabernacles\n"+
+"Like luaus\n"+
+"Except Jesus, cause Christmas in view now\n"+
+"The reset is us, aiming the height with you now\n"+
+"Mwibala yandi lobe\n"+
+"Tulamwina pachilichonse\n"+
+"Titenga vonse\n"+
+"Two Lozis, Mubita\n"+
+"And Simunji\n"+
+"Tibonge, that's Tumbuka for thank you\n"+
+"How we bonded\n"+
+"We family like Joseph and Esau\n"+
+"Zambia, the highest land this side\n"+
+"I'm the God MC seated on my throne, slap and mark two\n"+
+"Chef and Tim, nah God bless Tim\n"+
+"The rest of you men, now I decree\n"+
+"(Outro - \"Sorry for the wait...\")"],
 
 ["Martinda 2","martinda 2.mp3",false,
-"[00:00.00](Intro & Spoken Ad-libs)\n"+
-"[00:24.20]I'm the black king crowned by Yahusha\n"+
-"[00:26.00]Abraham seed, the Jesus of beats, Marco blessed by Yahweh\n"+
-"[00:28.80]Prior that I was lyrically sick\n"+
-"[00:30.50]God's lamb blood my cure\n"+
-"[00:32.00]Crosses on my back that I carry like Simon black, I ensure\n"+
-"[00:34.80]Every feature that featureth thy dies\n"+
-"[00:37.20]I'm K-Dot or Marco Matinda, the Bible is script of my life\n"+
-"[00:40.20]Like the fight of Mike Tyson vs Logan Paul\n"+
-"[00:42.50]Matinda with family ties\n"+
-"[00:44.00]Matinda rich by billions, the rest poor\n"+
-"[00:46.20]Matinda wealthy by far like the glorious Solomon\n"+
-"[00:48.80]Like the ground is my floor\n"+
-"[00:50.20]Like out of your belly shall flow rivers of living waters\n"+
-"[00:53.20]I prosper oichimana\n"+
-"[00:54.80]Like the Ruach HaKodesh who hovered above the waters\n"+
-"[00:57.80]I profess the bread of life, the sky manna\n"+
-"[01:00.50]Like the old times when God spoke through his prophets\n"+
-"[01:02.80]But speaks to his son now, Matinda Goma\n"+
-"[01:05.20]Agabus, the lord of the tides\n"+
-"[01:07.20]A god in Psalm 83 verse 6\n"+
-"[01:09.80]With prospects to win Abba's trust, the second coming, Matinda's part 2\n"+
-"[01:14.00](Interlude & Hook Break)\n"+
-"[01:36.20]Marco for you\n"+
-"[01:37.40]Marco for me\n"+
-"[01:38.40]Marco for us\n"+
-"[01:39.40]The UNZA president\n"+
-"[01:40.60]He that governeth us\n"+
-"[01:41.80]Never behind, that's not us\n"+
-"[01:43.20]I'm a pilgrim pa lweendo mundolo\n"+
-"[01:45.20]Your raps is small, ndibwe mudoko\n"+
-"[01:47.20]Nice jeans and shirt bu polo\n"+
-"[01:48.80]Suits, I'm in a jacket, blazer making me feel formal\n"+
-"[01:51.80]Asking for four more\n"+
-"[01:53.00]Ndine Emma, and this promo code\n"+
-"[01:55.00]Cut you off like the cord from your mom, boy\n"+
-"[01:57.20]Guess what, you cried cause you felt the cold\n"+
-"[01:59.20]With bars that get you high, this loud\n"+
-"[02:01.00]My rhymes infused in codes\n"+
-"[02:02.60]Matinda, I a sheep in goat skin\n"+
-"[02:04.50]Sword of the Spirit, God's word I spit like my first, this is Badman 2\n"+
-"[02:07.80]I'm Mwapelwa in good vibes and in Badman 2\n"+
-"[02:10.40]Gotham City had Batman's crew\n"+
-"[02:12.40]Lusaka City where Michael resides and sees this\n"+
-"[02:15.00]Matinda true\n"+
-"[02:16.00]Matinda renewed\n"+
-"[02:17.00]Matinda's review\n"+
-"[02:18.00]In Matinda 2\n"+
-"[02:19.00]Matinda rich\n"+
-"[02:20.00]Matinda me\n"+
-"[02:21.00]Matinda thus like God\n"+
-"[02:22.40]Created these raps and rested\n"+
-"[02:24.00]In the genesis of me\n"+
-"[02:25.40]Ezekiel of this testament\n"+
-"[02:26.80]I'm never reaching my end\n"+
-"[02:29.00](Outro Verse & Ad-libs)"],
+"(Intro & Spoken Ad-libs)\n"+
+"I'm the black king crowned by Yahusha\n"+
+"Abraham seed, the Jesus of beats, Marco blessed by Yahweh\n"+
+"Prior that I was lyrically sick\n"+
+"God's lamb blood my cure\n"+
+"Crosses on my back that I carry like Simon black, I ensure\n"+
+"Every feature that featureth thy dies\n"+
+"I'm K-Dot or Marco Matinda, the Bible is script of my life\n"+
+"Like the fight of Mike Tyson vs Logan Paul\n"+
+"Matinda with family ties\n"+
+"Matinda rich by billions, the rest poor\n"+
+"Matinda wealthy by far like the glorious Solomon\n"+
+"Like the ground is my floor\n"+
+"Like out of your belly shall flow rivers of living waters\n"+
+"I prosper oichimana\n"+
+"Like the Ruach HaKodesh who hovered above the waters\n"+
+"I profess the bread of life, the sky manna\n"+
+"Like the old times when God spoke through his prophets\n"+
+"But speaks to his son now, Matinda Goma\n"+
+"Agabus, the lord of the tides\n"+
+"A god in Psalm 83 verse 6\n"+
+"With prospects to win Abba's trust, the second coming, Matinda's part 2\n"+
+"(Interlude & Hook Break)\n"+
+"Marco for you\n"+
+"Marco for me\n"+
+"Marco for us\n"+
+"The UNZA president\n"+
+"He that governeth us\n"+
+"Never behind, that's not us\n"+
+"I'm a pilgrim pa lweendo mundolo\n"+
+"Your raps is small, ndibwe mudoko\n"+
+"Nice jeans and shirt bu polo\n"+
+"Suits, I'm in a jacket, blazer making me feel formal\n"+
+"Asking for four more\n"+
+"Ndine Emma, and this promo code\n"+
+"Cut you off like the cord from your mom, boy\n"+
+"Guess what, you cried cause you felt the cold\n"+
+"With bars that get you high, this loud\n"+
+"My rhymes infused in codes\n"+
+"Matinda, I a sheep in goat skin\n"+
+"Sword of the Spirit, God's word I spit like my first, this is Badman 2\n"+
+"I'm Mwapelwa in good vibes and in Badman 2\n"+
+"Gotham City had Batman's crew\n"+
+"Lusaka City where Michael resides and sees this\n"+
+"Matinda true\n"+
+"Matinda renewed\n"+
+"Matinda's review\n"+
+"In Matinda 2\n"+
+"Matinda rich\n"+
+"Matinda me\n"+
+"Matinda thus like God\n"+
+"Created these raps and rested\n"+
+"In the genesis of me\n"+
+"Ezekiel of this testament\n"+
+"I'm never reaching my end\n"+
+"(Outro Verse & Ad-libs)"],
 
 ["Martinda 3","Martinda 3.mp3",true,""]
 ];
 
-function parseLRC(raw){
+function parseLyrics(raw){
 if(!raw)return [];
 return raw.split("\n").map(function(line){
-var m=line.replace(/[\u200B-\u200D\uFEFF]/g,"").match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);
-if(!m)return null;
-return {t:parseInt(m[1],10)*60+parseFloat(m[2]),text:m[3]};
+return line.replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/^\[\d+:\d+(?:\.\d+)?\]\s*/,"").trim();
 }).filter(Boolean);
 }
-var parsedLyrics=tracks.map(function(tr){return parseLRC(tr[3])});
+var parsedLyrics=tracks.map(function(tr){return parseLyrics(tr[3])});
 
 var audio=new Audio(),cur=-1,pending=-1,delayT,seeking=false,list=document.getElementById("list"),toastT;
 var player=document.getElementById("player"),miniBar=document.getElementById("miniBar"),miniTitle=document.getElementById("miniTitle"),miniSub=document.getElementById("miniSub"),miniPlayBtn=document.getElementById("miniPlayBtn");
@@ -630,19 +625,20 @@ syncLyrics();
 }catch(e){}
 }
 
-function makeLyricEl(item,idx){
+function makeLyricEl(text,trackIdx,lineIdx,totalLines){
 var div=document.createElement("div");
 div.className="lline";
-div.textContent=item.text;
+div.textContent=text;
 div.onclick=function(){
 if(!syncEnabled)return;
-if(cur===idx){
-if(isFinite(audio.duration)){
-audio.currentTime=Math.min(audio.duration,item.t);
+var ratio=totalLines>1?(lineIdx/totalLines):0;
+if(cur===trackIdx){
+if(isFinite(audio.duration)&&audio.duration>0){
+audio.currentTime=Math.min(audio.duration,ratio*audio.duration);
 }
 if(audio.paused)go();
 }else{
-startTrackAt(idx,item.t);
+startTrackAtRatio(trackIdx,ratio);
 }
 syncLyrics();
 };
@@ -659,16 +655,17 @@ btn.textContent=syncEnabled?"Sync: ON":"Sync: OFF";
 box.classList.toggle("synced",syncEnabled);
 box.classList.toggle("free",!syncEnabled);
 });
-lcSub.textContent=syncEnabled?"Tap to expand":"Sync off • Tap to expand";
+lcSub.textContent=syncEnabled?"Tap to expand":"Auto-scroll off • Tap to expand";
 
 if(idx!==-1&&idx!==renderedTrack){
 renderedTrack=idx;
 activeLineIdx=-1;
 lcBox.innerHTML="";
 lsBody.innerHTML="";
-parsedLyrics[idx].forEach(function(item){
-lcBox.appendChild(makeLyricEl(item,idx));
-lsBody.appendChild(makeLyricEl(item,idx));
+var lines=parsedLyrics[idx];
+lines.forEach(function(text,lineIdx){
+lcBox.appendChild(makeLyricEl(text,idx,lineIdx,lines.length));
+lsBody.appendChild(makeLyricEl(text,idx,lineIdx,lines.length));
 });
 lcBox.scrollTop=0;
 lsBody.scrollTop=0;
@@ -678,7 +675,7 @@ activeLineIdx=-1;
 [lcBox,lsBody].forEach(function(box){
 for(var i=0;i<box.children.length;i++){box.children[i].classList.remove("active")}
 });
-livePeek.textContent="Sync is off — tap to open lyrics";
+livePeek.textContent="Auto-scroll is off — tap to open lyrics";
 livePeek.classList.add("muted");
 }else{
 livePeek.classList.remove("muted");
@@ -703,7 +700,6 @@ lyricsSheet.setAttribute("aria-hidden",lyricsPopped?"false":"true");
 document.body.style.overflow=(expanded||lyricsPopped)?"hidden":"";
 if(lyricsPopped){
 renderLyricsBox();
-lsBody.scrollTop=lcBox.scrollTop;
 }
 }
 
@@ -778,7 +774,7 @@ player.classList.remove("on");
 }
 
 function go(){var r=audio.play();if(r&&r.catch){r.catch(function(){})}}
-function startTrackAt(i,startSec){
+function startTrackAtRatio(i,ratio){
 if(tracks[i][2]){toast();return}
 clearTimeout(delayT);
 pending=-1;
@@ -788,8 +784,8 @@ audio.onloadedmetadata=function(){
 var d=fmt(audio.duration);
 durTime.textContent=d;
 lsDurTime.textContent=d;
-if(typeof startSec==="number"&&isFinite(audio.duration)){
-audio.currentTime=Math.min(audio.duration,Math.max(0,startSec));
+if(typeof ratio==="number"&&isFinite(audio.duration)&&audio.duration>0){
+audio.currentTime=Math.min(audio.duration,Math.max(0,ratio*audio.duration));
 }
 if(!seeking&&audio.duration>0){
 var pct=(audio.currentTime/audio.duration)*100;
@@ -797,6 +793,7 @@ var c=fmt(audio.currentTime);
 seek.value=pct;lsSeek.value=pct;
 curTime.textContent=c;lsCurTime.textContent=c;
 }
+syncLyrics();
 };
 go();
 paint();
@@ -835,6 +832,12 @@ cur=i;audio.src=url(tracks[i][1]);go();
 paint();
 }
 
+function centerActiveLine(box,el){
+if(!box||!el||box.clientHeight===0)return;
+var target=el.offsetTop-(box.clientHeight/2)+(el.offsetHeight/2);
+box.scrollTop=Math.max(0,target);
+}
+
 function syncLyrics(){
 var idx=(pending!==-1)?pending:cur;
 if(!syncEnabled||idx===-1)return;
@@ -843,19 +846,22 @@ if(!lines||!lines.length){
 livePeek.textContent="...";
 return;
 }
-var nextActive=-1;
-if(cur===idx){
-var t=audio.currentTime+0.15;
-for(var i=0;i<lines.length;i++){
-if(t>=lines[i].t){nextActive=i}else{break}
+var progress=0;
+if(cur===idx&&isFinite(audio.duration)&&audio.duration>0){
+progress=Math.min(0.9999,Math.max(0,audio.currentTime/audio.duration));
 }
-}
-livePeek.textContent=(nextActive>=0)?lines[nextActive].text:(lines[0]?lines[0].text:"...");
+var nextActive=(cur===idx)?Math.floor(progress*lines.length):0;
+if(nextActive>=lines.length)nextActive=lines.length-1;
+livePeek.textContent=lines[nextActive]||lines[0]||"...";
+
 if(nextActive!==activeLineIdx){
 [lcBox,lsBody].forEach(function(box){
 var els=box.children;
 if(activeLineIdx>=0&&els[activeLineIdx])els[activeLineIdx].classList.remove("active");
-if(nextActive>=0&&els[nextActive])els[nextActive].classList.add("active");
+if(nextActive>=0&&els[nextActive]){
+els[nextActive].classList.add("active");
+centerActiveLine(box,els[nextActive]);
+}
 });
 activeLineIdx=nextActive;
 }
@@ -912,6 +918,7 @@ var d=fmt(audio.duration);
 durTime.textContent=d;
 lsDurTime.textContent=d;
 if(!seeking){seek.value=0;lsSeek.value=0}
+syncLyrics();
 };
 audio.ontimeupdate=function(){
 if(!seeking&&isFinite(audio.duration)&&audio.duration>0){
@@ -939,7 +946,7 @@ while(next<tracks.length&&tracks[next][2]){next++}
 if(next<tracks.length){toggle(next)}else{cur=-1;paint()}
 };
 
-// ---------- Intro: types itself, then fills screen into main ----------
+// ---------- Intro: types itself without dots, then fills screen into main ----------
 function type(el,text,speed,done){
 var i=0;
 (function step(){
@@ -961,17 +968,12 @@ window.scrollTo(0,0);
 
 function intro(){
 var t1=document.getElementById("t1"),
-    dots=document.getElementById("dots"),
     c1=document.getElementById("c1"),
     t2=document.getElementById("t2"),
     c2=document.getElementById("c2");
 wait(500,function(){
 type(t1,"Sorry",170,function(){
-c1.style.display="none";
-dots.style.display="inline";
-wait(1200,function(){
-dots.style.display="none";
-t1.textContent="Sorry";
+wait(350,function(){
 c1.style.display="none";
 c2.style.display="inline-block";
 type(t2,"for the wait",110,function(){
